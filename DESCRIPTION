@@ -1,0 +1,37 @@
+Package: RPySCF
+Type: Package
+Title: R Interface to the 'PySCF' Quantum Chemistry Package
+Version: 0.1.0
+Date: 2026-12-02
+Authors@R: c(
+    person("Aki", "Havulinna", email = "aki.havulinna@utu.fi",
+           role = c("aut", "cre")),
+    person("The PySCF developers", role = "cph",
+           comment = "help texts derived from the PySCF docstrings (Apache License 2.0)"))
+Description: Provides access to the 'PySCF' (Python-based Simulations of
+    Chemistry Framework) API from R through 'reticulate'. The 'PySCF'
+    submodules are exposed as R objects with their original names, so that
+    Python code such as 'gto.M(atom = ...)' becomes 'gto$M(atom = ...)'.
+    Generated wrapper functions (for example 'gto_M()' and 'scf_RHF()')
+    add R help pages built from the 'PySCF' docstrings and convert R
+    numbers and matrices to the Python types that 'PySCF' expects.
+    'PySCF' is described in Sun et al. (2026) <doi:10.1063/5.0337441>.
+License: Apache License (>= 2)
+URL: https://github.com/akihav-utu/RPySCF, https://pyscf.org
+BugReports: https://github.com/akihav-utu/RPySCF/issues
+SystemRequirements: Python (>= 3.9) with the modules 'pyscf' (== 2.15.0)
+    and 'numpy'; Quarto command-line tools (to build the vignettes).
+Depends:
+    R (>= 4.1)
+Imports:
+    reticulate (>= 1.41)
+Suggests:
+    knitr,
+    quarto,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr, quarto
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

@@ -1,0 +1,433 @@
+r_name,python,kind,signature_from,py_args,rdname,title,file
+gto_M,pyscf.gto.M,function,pyscf.gto.mole.Mole.build,atom;basis;verbose;output;max_memory;unit;nucmod;ecp;pseudo;charge;spin;symmetry;symmetry_subgroup;cart;magmom,gto_M,Build a molecule,gto
+pyscf_M,pyscf.M,function,pyscf.gto.mole.Mole.build,atom;basis;verbose;output;max_memory;unit;nucmod;ecp;pseudo;charge;spin;symmetry;symmetry_subgroup;cart;magmom,pyscf_M,"Build a molecule or, with lattice vectors a, a periodic cell",gto
+gto_Mole,pyscf.gto.Mole,constructor,pyscf.gto.Mole,,gto_Mole,Create a Mole object (not yet built),gto
+gto_format_atom,pyscf.gto.format_atom,function,pyscf.gto.format_atom,atoms;origin;axes;unit,gto_format_atom,Convert the input Mole.atom to the internal data format,gto
+gto_format_basis,pyscf.gto.format_basis,function,pyscf.gto.format_basis,basis_tab;sort_basis,gto_format_basis,Convert the input Mole.basis to the internal data format,gto
+gto_basis_load,pyscf.gto.basis.load,function,pyscf.gto.basis.load,filename_or_basisname;symb;optimize,gto_basis_load,Convert the basis of the given symbol to internal format,gto
+gto_conc_mol,pyscf.gto.conc_mol,function,pyscf.gto.conc_mol,mol1;mol2,gto_conc_mol,Concatenate two Mole objects,gto
+gto_inter_distance,pyscf.gto.inter_distance,function,pyscf.gto.inter_distance,mol;coords,gto_inter_distance,Inter-particle distance array,gto
+gto_ao_labels,pyscf.gto.ao_labels,function,pyscf.gto.ao_labels,mol;fmt;base,gto_ao_labels,Labels of AO basis functions,gto
+gto_ao_loc_2c,pyscf.gto.ao_loc_2c,function,pyscf.gto.ao_loc_2c,mol,gto_ao_loc_2c,Offset of every shell in the spinor basis function spectrum,gto
+gto_ao_loc_nr,pyscf.gto.ao_loc_nr,function,pyscf.gto.ao_loc_nr,mol;cart,gto_ao_loc_nr,Offset of every shell in the spherical basis function spectrum,gto
+gto_ao_rotation_matrix,pyscf.gto.ao_rotation_matrix,function,pyscf.gto.ao_rotation_matrix,mol;orientation,gto_ao_rotation_matrix,Matrix u to rotate AO basis to a new orientation,gto
+gto_aoslice_by_atom,pyscf.gto.aoslice_by_atom,function,pyscf.gto.aoslice_by_atom,mol;ao_loc,gto_aoslice_by_atom,AO offsets for each atom,gto
+gto_offset_nr_by_atom,pyscf.gto.offset_nr_by_atom,function,pyscf.gto.offset_nr_by_atom,mol;ao_loc,gto_aoslice_by_atom,AO offsets for each atom,gto
+gto_atom_mass_list,pyscf.gto.atom_mass_list,function,pyscf.gto.atom_mass_list,mol;isotope_avg;mass_table,gto_atom_mass_list,A list of mass for all atoms in the molecule,gto
+gto_atom_types,pyscf.gto.atom_types,function,pyscf.gto.atom_types,atoms;basis;magmom,gto_atom_types,symmetry inequivalent atoms,gto
+gto_bse_predefined_ecp,pyscf.gto.bse_predefined_ecp,function,pyscf.gto.bse_predefined_ecp,basis_name;elements,gto_bse_predefined_ecp,Find ECP names for a given list of atoms from BSE database,gto
+gto_cart2sph,pyscf.gto.cart2sph,function,pyscf.gto.cart2sph,l;c_tensor;normalized,gto_cart2sph,Cartesian to real spherical transformation matrix,gto
+gto_cart2spinor_kappa,pyscf.gto.cart2spinor_kappa,function,pyscf.gto.cart2spinor_kappa,kappa;l;normalized,gto_cart2spinor_kappa,Cartesian to spinor transformation matrix for kappa,gto
+gto_cart2j_kappa,pyscf.gto.cart2j_kappa,function,pyscf.gto.cart2j_kappa,kappa;l;normalized,gto_cart2spinor_kappa,Cartesian to spinor transformation matrix for kappa,gto
+gto_cart2spinor_l,pyscf.gto.cart2spinor_l,function,pyscf.gto.cart2spinor_l,l;normalized,gto_cart2spinor_l,Cartesian to spinor transformation matrix for angular moment l,gto
+gto_cart2j_l,pyscf.gto.cart2j_l,function,pyscf.gto.cart2j_l,l;normalized,gto_cart2spinor_l,Cartesian to spinor transformation matrix for angular moment l,gto
+gto_cart2zmat,pyscf.gto.cart2zmat,function,pyscf.gto.cart2zmat,coord,gto_cart2zmat,Convert Cartesian coordinates to a Z-matrix,gto
+gto_cart_labels,pyscf.gto.cart_labels,function,pyscf.gto.cart_labels,mol;fmt;base,gto_cart_labels,Labels of Cartesian GTO functions,gto
+gto_charge,pyscf.gto.charge,function,pyscf.gto.charge,symb_or_chg,gto_charge,Nuclear charge of an element,gto
+gto_chiral_mol,pyscf.gto.chiral_mol,function,pyscf.gto.chiral_mol,mol1;mol2,gto_chiral_mol,Detect whether the given molecule is chiral molecule or two molecules are chiral isomers,gto
+gto_classical_coulomb_energy,pyscf.gto.classical_coulomb_energy,function,pyscf.gto.classical_coulomb_energy,mol;charges;coords,gto_classical_coulomb_energy,Compute nuclear repulsion energy (AU) or static Coulomb energy,gto
+gto_energy_nuc,pyscf.gto.energy_nuc,function,pyscf.gto.energy_nuc,mol;charges;coords,gto_classical_coulomb_energy,Compute nuclear repulsion energy (AU) or static Coulomb energy,gto
+gto_classify_ecp_pseudo,pyscf.gto.classify_ecp_pseudo,function,pyscf.gto.classify_ecp_pseudo,mol;ecp;pp,gto_classify_ecp_pseudo,Check whether ecp keywords are presented in pp and whether pp keywords are presented...,gto
+gto_conc_env,pyscf.gto.conc_env,function,pyscf.gto.conc_env,atm1;bas1;env1;atm2;bas2;env2,gto_conc_env,Concatenate two Mole's integral parameters,gto
+gto_condense_to_shell,pyscf.gto.condense_to_shell,function,pyscf.gto.condense_to_shell,mol;mat;compressor,gto_condense_to_shell,"The given matrix is first partitioned to blocks, based on AO shell as delimiter",gto
+gto_contract,pyscf.gto.contract,function,pyscf.gto.contract,basis,gto_contract,Segmented contracted basis -> general contracted basis,gto
+gto_contracted_basis,pyscf.gto.contracted_basis,function,pyscf.gto.contracted_basis,basis,gto_contract,Segmented contracted basis -> general contracted basis,gto
+gto_copy,pyscf.gto.copy,function,pyscf.gto.copy,mol;deep,gto_copy,Deepcopy of the given Mole object,gto
+gto_core_configuration,pyscf.gto.core_configuration,function,pyscf.gto.core_configuration,nelec_core;atom_symbol,gto_core_configuration,Core shells per angular momentum for a given number of core electrons,gto
+gto_decontract_basis,pyscf.gto.decontract_basis,function,pyscf.gto.decontract_basis,mol;atoms;to_cart;aggregate,gto_decontract_basis,Decontract the basis of a Mole or a Cell,gto
+gto_dumps,pyscf.gto.dumps,function,pyscf.gto.dumps,mol,gto_dumps,Serialize Mole object to a JSON formatted str,gto
+gto_dyall_nuc_mod,pyscf.gto.dyall_nuc_mod,function,pyscf.gto.dyall_nuc_mod,nuc_charge;nucprop,gto_dyall_nuc_mod,Generate the nuclear charge distribution parameter zeta rho(r) = nuc_charge * Norm *...,gto
+gto_eval_gto,pyscf.gto.eval_gto,function,pyscf.gto.eval_gto,mol;eval_name;coords;comp;shls_slice;non0tab;ao_loc;cutoff;out,gto_eval_gto,Evaluate atomic orbitals on grid points,gto
+gto_expand_etb,pyscf.gto.expand_etb,function,pyscf.gto.expand_etb,l;n;alpha;beta,gto_expand_etb,Generate the exponents of even tempered basis for Mole.basis,gto
+gto_expand_etbs,pyscf.gto.expand_etbs,function,pyscf.gto.expand_etbs,etbs,gto_expand_etbs,Generate even tempered basis,gto
+gto_etbs,pyscf.gto.etbs,function,pyscf.gto.etbs,etbs,gto_expand_etbs,Generate even tempered basis,gto
+gto_extract_pgto_params,pyscf.gto.extract_pgto_params,function,pyscf.gto.extract_pgto_params,mol;op,gto_extract_pgto_params,A helper function to extract exponents and contraction coefficients of the most...,gto
+gto_fakemol_for_cgtf_charge,pyscf.gto.fakemol_for_cgtf_charge,function,pyscf.gto.fakemol_for_cgtf_charge,coord;expnt;contr_coeff,gto_fakemol_for_cgtf_charge,"Constructs a ""fake"" Mole object that has **a Gaussian charge distribution** at the...",gto
+gto_fakemol_for_charges,pyscf.gto.fakemol_for_charges,function,pyscf.gto.fakemol_for_charges,coords;expnt,gto_fakemol_for_charges,Construct a fake Mole object representing charges located at the given coordinates,gto
+gto_filatov_nuc_mod,pyscf.gto.filatov_nuc_mod,function,pyscf.gto.filatov_nuc_mod,nuc_charge;nucprop,gto_filatov_nuc_mod,Generate the nuclear charge distribution parameter zeta rho(r) = nuc_charge * Norm *...,gto
+gto_format_ecp,pyscf.gto.format_ecp,function,pyscf.gto.format_ecp,ecp_tab,gto_format_ecp,Convert the input ecp (dict) to the internal data format::,gto
+gto_format_pseudo,pyscf.gto.format_pseudo,function,pyscf.gto.format_pseudo,pseudo_tab,gto_format_pseudo,Convert the input pseudo (dict) to the internal data format,gto
+gto_from_zmatrix,pyscf.gto.from_zmatrix,function,pyscf.gto.from_zmatrix,atomstr,gto_from_zmatrix,Convert a Z-matrix to Cartesian coordinates,gto
+gto_zmat,pyscf.gto.zmat,function,pyscf.gto.zmat,atomstr,gto_from_zmatrix,Convert a Z-matrix to Cartesian coordinates,gto
+gto_zmat2cart,pyscf.gto.zmat2cart,function,pyscf.gto.zmat2cart,atomstr,gto_from_zmatrix,Convert a Z-matrix to Cartesian coordinates,gto
+gto_fromfile,pyscf.gto.fromfile,function,pyscf.gto.fromfile,filename;format,gto_fromfile,Read molecular geometry from a file (in testing),gto
+gto_fromstring,pyscf.gto.fromstring,function,pyscf.gto.fromstring,string;format,gto_fromstring,Convert the string of the specified format to internal format (in testing),gto
+gto_gaussian_int,pyscf.gto.gaussian_int,function,pyscf.gto.gaussian_int,n;alpha,gto_gaussian_int,int_0^inf x^n exp(-alpha x^2) dx,gto
+gto_get_overlap_cond,pyscf.gto.get_overlap_cond,function,pyscf.gto.get_overlap_cond,mol;shls_slice,gto_get_overlap_cond,Overlap magnitudes measured by -log(overlap) between two shells,gto
+gto_getints,pyscf.gto.getints,function,pyscf.gto.getints,intor_name;atm;bas;env;shls_slice;comp;hermi;aosym;ao_loc;cintopt;out,gto_getints,1e and 2e integral generator,gto
+gto_getints_by_shell,pyscf.gto.getints_by_shell,function,pyscf.gto.getints_by_shell,intor_name;shls;atm;bas;env;comp,gto_getints_by_shell,"For given 2, 3 or 4 shells, interface for libcint to get 1e, 2e, 2-center-2e or...",gto
+gto_gto_norm,pyscf.gto.gto_norm,function,pyscf.gto.gto_norm,l;expnt,gto_gto_norm,Normalized factor for GTO radial part   g=r^l e^{-\alpha r^2},gto
+gto_inertia_moment,pyscf.gto.inertia_moment,function,pyscf.gto.inertia_moment,mol;mass;coords,gto_inertia_moment,Moment of inertia tensor,gto
+gto_intor_cross,pyscf.gto.intor_cross,function,pyscf.gto.intor_cross,intor;mol1;mol2;comp;grids,gto_intor_cross,1-electron integrals from two molecules like,gto
+gto_is_au,pyscf.gto.is_au,function,pyscf.gto.is_au,unit,gto_is_au,Return whether the unit is recognized as A.U,gto
+gto_is_ghost_atom,pyscf.gto.is_ghost_atom,function,pyscf.gto.is_ghost_atom,symb_or_chg,gto_is_ghost_atom,Whether an atom symbol denotes a ghost atom,gto
+gto_len_cart,pyscf.gto.len_cart,function,pyscf.gto.len_cart,l,gto_len_cart,The number of Cartesian function associated with given angular momentum,gto
+gto_len_spinor,pyscf.gto.len_spinor,function,pyscf.gto.len_spinor,l;kappa,gto_len_spinor,The number of spinor associated with given angular momentum and kappa,gto
+gto_load,pyscf.gto.load,function,pyscf.gto.load,filename_or_basisname;symb;optimize,gto_load,Convert the basis of the given symbol to internal format,gto
+gto_load_ecp,pyscf.gto.load_ecp,function,pyscf.gto.load_ecp,filename_or_basisname;symb,gto_load_ecp,Parses ECP database file,gto
+gto_loads,pyscf.gto.loads,function,pyscf.gto.loads,molstr,gto_loads,Deserialize a str containing a JSON document to a Mole object,gto
+gto_make_atm_env,pyscf.gto.make_atm_env,function,pyscf.gto.make_atm_env,atom;ptr;nuclear_model;nucprop,gto_make_atm_env,Convert the internal format Mole._atom to the format required by libcint integrals,gto
+gto_make_bas_env,pyscf.gto.make_bas_env,function,pyscf.gto.make_bas_env,basis_add;atom_id;ptr,gto_make_bas_env,Convert Mole.basis to the argument bas for libcint integrals,gto
+gto_make_ecp_env,pyscf.gto.make_ecp_env,function,pyscf.gto.make_ecp_env,mol;_atm;ecp;pre_env,gto_make_ecp_env,Generate the input arguments _ecpbas for ECP integrals,gto
+gto_make_env,pyscf.gto.make_env,function,pyscf.gto.make_env,atoms;basis;pre_env;nucmod;nucprop,gto_make_env,Generate the input arguments for libcint library based on internal format Mole._atom...,gto
+gto_most_diffuse_pgto,pyscf.gto.most_diffuse_pgto,function,pyscf.gto.most_diffuse_pgto,mol,gto_most_diffuse_pgto,"Returns the exponent, normalization factor and angular momentum of the most diffuse...",gto
+gto_nao_2c,pyscf.gto.nao_2c,function,pyscf.gto.nao_2c,mol,gto_nao_2c,Total number of contracted spinor GTOs for the given Mole object,gto
+gto_nao_2c_range,pyscf.gto.nao_2c_range,function,pyscf.gto.nao_2c_range,mol;bas_id0;bas_id1,gto_nao_2c_range,Lower and upper boundary of contracted spinor basis functions associated with the...,gto
+gto_nao_cart,pyscf.gto.nao_cart,function,pyscf.gto.nao_cart,mol,gto_nao_cart,Total number of contracted cartesian GTOs for the given Mole object,gto
+gto_nao_nr,pyscf.gto.nao_nr,function,pyscf.gto.nao_nr,mol;cart,gto_nao_nr,Total number of contracted GTOs for the given Mole object,gto
+gto_nao_nr_range,pyscf.gto.nao_nr_range,function,pyscf.gto.nao_nr_range,mol;bas_id0;bas_id1,gto_nao_nr_range,Lower and upper boundary of contracted spherical basis functions associated with the...,gto
+gto_npgto_nr,pyscf.gto.npgto_nr,function,pyscf.gto.npgto_nr,mol;cart,gto_npgto_nr,Total number of primitive spherical GTOs for the given Mole object,gto
+gto_offset_2c_by_atom,pyscf.gto.offset_2c_by_atom,function,pyscf.gto.offset_2c_by_atom,mol,gto_offset_2c_by_atom,2-component AO offset for each atom,gto
+gto_pack,pyscf.gto.pack,function,pyscf.gto.pack,mol,gto_pack,Pack the input args of Mole to a dict,gto
+gto_parse,pyscf.gto.parse,function,pyscf.gto.parse,string;symb;optimize,gto_parse,Parse the basis text which is in NWChem format,gto
+gto_parse_ecp,pyscf.gto.parse_ecp,function,pyscf.gto.parse_ecp,string;symb,gto_parse_ecp,Parse ECP text which is in NWChem format,gto
+gto_same_basis_set,pyscf.gto.same_basis_set,function,pyscf.gto.same_basis_set,mol1;mol2,gto_same_basis_set,Check whether two molecules use the same basis sets,gto
+gto_same_mol,pyscf.gto.same_mol,function,pyscf.gto.same_mol,mol1;mol2;tol;cmp_basis;ignore_chiral,gto_same_mol,Compare the two molecules whether they have the same structure,gto
+gto_is_same_mol,pyscf.gto.is_same_mol,function,pyscf.gto.is_same_mol,mol1;mol2;tol;cmp_basis;ignore_chiral,gto_same_mol,Compare the two molecules whether they have the same structure,gto
+gto_search_ao_label,pyscf.gto.search_ao_label,function,pyscf.gto.search_ao_label,mol;label,gto_search_ao_label,Find the index of the AO basis function based on the given ao_label,gto
+gto_search_ao_nr,pyscf.gto.search_ao_nr,function,pyscf.gto.search_ao_nr,mol;atm_id;l;m;atmshell,gto_search_ao_nr,Search the first basis function id (**not** the shell id) which matches the given...,gto
+gto_search_ao_r,pyscf.gto.search_ao_r,function,pyscf.gto.search_ao_r,mol;atm_id;l;j;m;atmshell,gto_search_ao_r,"Index of a spinor AO from atom, l, j, m and shell",gto
+gto_search_shell_id,pyscf.gto.search_shell_id,function,pyscf.gto.search_shell_id,mol;atm_id;l,gto_search_shell_id,Search the first basis/shell id (**not** the basis function id) which matches the...,gto
+gto_sph2spinor_kappa,pyscf.gto.sph2spinor_kappa,function,pyscf.gto.sph2spinor_kappa,kappa;l,gto_sph2spinor_kappa,Real spherical to spinor transformation matrix for kappa,gto
+gto_sph2spinor_l,pyscf.gto.sph2spinor_l,function,pyscf.gto.sph2spinor_l,l,gto_sph2spinor_l,Real spherical to spinor transformation matrix for angular moment l,gto
+gto_sph_labels,pyscf.gto.sph_labels,function,pyscf.gto.sph_labels,mol;fmt;base,gto_sph_labels,Labels for spherical GTO functions,gto
+gto_spheric_labels,pyscf.gto.spheric_labels,function,pyscf.gto.spheric_labels,mol;fmt;base,gto_sph_labels,Labels for spherical GTO functions,gto
+gto_spherical_labels,pyscf.gto.spherical_labels,function,pyscf.gto.spherical_labels,mol;fmt;base,gto_sph_labels,Labels for spherical GTO functions,gto
+gto_spinor_labels,pyscf.gto.spinor_labels,function,pyscf.gto.spinor_labels,mol;fmt;base,gto_spinor_labels,Labels of spinor GTO functions,gto
+gto_time_reversal_map,pyscf.gto.time_reversal_map,function,pyscf.gto.time_reversal_map,mol,gto_time_reversal_map,The index to map the spinor functions and its time reversal counterpart,gto
+gto_to_uncontracted_cartesian_basis,pyscf.gto.to_uncontracted_cartesian_basis,function,pyscf.gto.to_uncontracted_cartesian_basis,mol,gto_to_uncontracted_cartesian_basis,Decontract the basis of a Mole or a Cell,gto
+gto_tofile,pyscf.gto.tofile,function,pyscf.gto.tofile,mol;filename;format,gto_tofile,Write molecular geometry to a file of the required format,gto
+gto_tostring,pyscf.gto.tostring,function,pyscf.gto.tostring,mol;format,gto_tostring,Convert molecular geometry to a string of the required format,gto
+gto_tot_electrons,pyscf.gto.tot_electrons,function,pyscf.gto.tot_electrons,mol,gto_tot_electrons,Total number of electrons for the given molecule,gto
+gto_uncontracted_basis,pyscf.gto.uncontracted_basis,function,pyscf.gto.uncontracted_basis,_basis,gto_uncontracted_basis,Uncontract internal format _basis,gto
+gto_uncontract,pyscf.gto.uncontract,function,pyscf.gto.uncontract,_basis,gto_uncontracted_basis,Uncontract internal format _basis,gto
+gto_unpack,pyscf.gto.unpack,function,pyscf.gto.unpack,moldic,gto_unpack,"Unpack a dict which is packed by pack, to generate the input arguments for Mole object",gto
+scf_HF,pyscf.scf.HF,constructor,pyscf.scf.HF,mol,scf_HF,Hartree-Fock: RHF or UHF chosen from the spin,scf
+scf_RHF,pyscf.scf.RHF,constructor,pyscf.scf.RHF,mol,scf_RHF,Restricted Hartree-Fock,scf
+scf_UHF,pyscf.scf.UHF,constructor,pyscf.scf.UHF,mol,scf_UHF,Unrestricted Hartree-Fock,scf
+scf_ROHF,pyscf.scf.ROHF,constructor,pyscf.scf.ROHF,mol,scf_ROHF,Restricted open-shell Hartree-Fock,scf
+scf_GHF,pyscf.scf.GHF,constructor,pyscf.scf.GHF,mol,scf_GHF,Generalized Hartree-Fock,scf
+scf_ADIIS,pyscf.scf.ADIIS,constructor,pyscf.scf.ADIIS,dev;filename;incore,scf_ADIIS,"Ref: JCP 132, 054109 (2010); DOI:10.1063/1.3304922",scf
+scf_canonical_orth_,pyscf.scf.canonical_orth_,function,pyscf.scf.canonical_orth_,S;thr,scf_canonical_orth_,Löwdin's canonical orthogonalization,scf
+scf_CDIIS,pyscf.scf.CDIIS,constructor,pyscf.scf.CDIIS,mf;filename;Corth,scf_CDIIS,Direct inversion in the iterative subspace method,scf
+scf_DIIS,pyscf.scf.DIIS,constructor,pyscf.scf.DIIS,mf;filename;Corth,scf_CDIIS,Direct inversion in the iterative subspace method,scf
+scf_convert_to_ghf,pyscf.scf.convert_to_ghf,function,pyscf.scf.convert_to_ghf,mf;out;remove_df,scf_convert_to_ghf,Convert the given mean-field object to the generalized HF/KS object,scf
+scf_convert_to_rhf,pyscf.scf.convert_to_rhf,function,pyscf.scf.convert_to_rhf,mf;out;remove_df,scf_convert_to_rhf,Convert the given mean-field object to the restricted HF/KS object,scf
+scf_convert_to_uhf,pyscf.scf.convert_to_uhf,function,pyscf.scf.convert_to_uhf,mf;out;remove_df,scf_convert_to_uhf,Convert the given mean-field object to the unrestricted HF/KS object,scf
+scf_density_fit,pyscf.scf.density_fit,function,pyscf.scf.density_fit,mf;auxbasis;with_df;only_dfj,scf_density_fit,Density-fitting (resolution of the identity) approximation for an SCF object,scf
+scf_DHF,pyscf.scf.DHF,constructor,pyscf.scf.DHF,mol,scf_DHF,Dirac-Hartree-Fock (four-component relativistic Hartree-Fock),scf
+scf_DKS,pyscf.scf.DKS,constructor,pyscf.scf.DKS,mol,scf_DKS,Dirac-Kohn-Sham (four-component relativistic DFT),scf
+scf_dynamic_level_shift_,pyscf.scf.dynamic_level_shift_,function,pyscf.scf.dynamic_level_shift_,mf;factor,scf_dynamic_level_shift_,Dynamically change the level shift in each SCF cycle,scf
+scf_dynamic_level_shift,pyscf.scf.dynamic_level_shift,function,pyscf.scf.dynamic_level_shift,mf;factor,scf_dynamic_level_shift_,Dynamically change the level shift in each SCF cycle,scf
+scf_dynamic_occ_,pyscf.scf.dynamic_occ_,function,pyscf.scf.dynamic_occ_,mf;tol,scf_dynamic_occ_,Dynamically adjust the occupancy to avoid degeneracy between HOMO and LUMO,scf
+scf_dynamic_occ,pyscf.scf.dynamic_occ,function,pyscf.scf.dynamic_occ,mf;tol,scf_dynamic_occ_,Dynamically adjust the occupancy to avoid degeneracy between HOMO and LUMO,scf
+scf_EDIIS,pyscf.scf.EDIIS,constructor,pyscf.scf.EDIIS,dev;filename;incore,scf_EDIIS,"SCF-EDIIS Ref: JCP 116, 8255 (2002); DOI:10.1063/1.1470195",scf
+scf_fast_newton,pyscf.scf.fast_newton,function,pyscf.scf.fast_newton,mf;mo_coeff;mo_occ;dm0;auxbasis;dual_basis,scf_fast_newton,This is a wrap function which combines several operations,scf
+scf_float_occ_,pyscf.scf.float_occ_,function,pyscf.scf.float_occ_,mf,scf_float_occ_,"For UHF, allowing the Sz value being changed during SCF iteration",scf
+scf_dynamic_sz_,pyscf.scf.dynamic_sz_,function,pyscf.scf.dynamic_sz_,mf,scf_float_occ_,"For UHF, allowing the Sz value being changed during SCF iteration",scf
+scf_float_occ,pyscf.scf.float_occ,function,pyscf.scf.float_occ,mf,scf_float_occ_,"For UHF, allowing the Sz value being changed during SCF iteration",scf
+scf_follow_state_,pyscf.scf.follow_state_,function,pyscf.scf.follow_state_,mf;occorb,scf_follow_state_,Follow an electronic state by maximum overlap with given orbitals,scf
+scf_follow_state,pyscf.scf.follow_state,function,pyscf.scf.follow_state,mf;occorb,scf_follow_state_,Follow an electronic state by maximum overlap with given orbitals,scf
+scf_frac_occ_,pyscf.scf.frac_occ_,function,pyscf.scf.frac_occ_,mf;tol,scf_frac_occ_,Addons for SCF methods to assign fractional occupancy for degenerated occupied HOMOs,scf
+scf_frac_occ,pyscf.scf.frac_occ,function,pyscf.scf.frac_occ,mf;tol,scf_frac_occ_,Addons for SCF methods to assign fractional occupancy for degenerated occupied HOMOs,scf
+scf_get_ghf_orbspin,pyscf.scf.get_ghf_orbspin,function,pyscf.scf.get_ghf_orbspin,mo_energy;mo_occ;is_rhf,scf_get_ghf_orbspin,Spin of each GHF orbital when the GHF orbitals are converted from RHF/UHF orbitals,scf
+scf_get_init_guess,pyscf.scf.get_init_guess,function,pyscf.scf.get_init_guess,mol;key,scf_get_init_guess,Generate density matrix for initial guess,scf
+scf_GKS,pyscf.scf.GKS,constructor,pyscf.scf.GKS,mol,scf_GKS,Generalized Kohn-Sham,scf
+scf_KS,pyscf.scf.KS,constructor,pyscf.scf.KS,mol,scf_KS,Kohn-Sham: RKS or UKS chosen from the spin,scf
+scf_mom_occ_,pyscf.scf.mom_occ_,function,pyscf.scf.mom_occ_,mf;occorb;setocc,scf_mom_occ_,Use the initial maximum overlap method (IMOM) to determine orbital occupations,scf
+scf_mom_occ,pyscf.scf.mom_occ,function,pyscf.scf.mom_occ,mf;occorb;setocc,scf_mom_occ_,Use the initial maximum overlap method (IMOM) to determine orbital occupations,scf
+scf_newton,pyscf.scf.newton,function,pyscf.scf.newton,mf,scf_newton,Second-order (Newton) SCF solver,scf
+scf_partial_cholesky_orth_,pyscf.scf.partial_cholesky_orth_,function,pyscf.scf.partial_cholesky_orth_,S;canthr;cholthr,scf_partial_cholesky_orth_,Partial Cholesky orthogonalization for curing overcompleteness,scf
+scf_pivoted_cholesky,pyscf.scf.pivoted_cholesky,function,pyscf.scf.pivoted_cholesky,A;tol;lower,scf_pivoted_cholesky,Performs a Cholesky factorization of A with full pivoting,scf
+scf_project_dm_nr2nr,pyscf.scf.project_dm_nr2nr,function,pyscf.scf.project_dm_nr2nr,mol1;dm1;mol2,scf_project_dm_nr2nr,Project density matrix representation from basis set 1 (mol1) to basis set 2 (mol2),scf
+scf_project_dm_nr2r,pyscf.scf.project_dm_nr2r,function,pyscf.scf.project_dm_nr2r,mol1;dm1;mol2,scf_project_dm_nr2r,Project density matrix representation from basis set 1 (mol1) to basis set 2 (mol2),scf
+scf_project_dm_r2r,pyscf.scf.project_dm_r2r,function,pyscf.scf.project_dm_r2r,mol1;dm1;mol2,scf_project_dm_r2r,Project density matrix representation from basis set 1 (mol1) to basis set 2 (mol2),scf
+scf_project_mo_nr2nr,pyscf.scf.project_mo_nr2nr,function,pyscf.scf.project_mo_nr2nr,mol1;mo1;mol2,scf_project_mo_nr2nr,Project orbital coefficients from basis set 1 (C1 for mol1) to basis set 2 (C2 for mol2),scf
+scf_project_mo_nr2r,pyscf.scf.project_mo_nr2r,function,pyscf.scf.project_mo_nr2r,mol1;mo1;mol2,scf_project_mo_nr2r,Project orbital coefficients from basis set 1 (C1 for mol1) to basis set 2 (C2 for mol2),scf
+scf_project_mo_r2r,pyscf.scf.project_mo_r2r,function,pyscf.scf.project_mo_r2r,mol1;mo1;mol2,scf_project_mo_r2r,Project orbital coefficients from basis set 1 (C1 for mol1) to basis set 2 (C2 for mol2),scf
+scf_remove_linear_dep_,pyscf.scf.remove_linear_dep_,function,pyscf.scf.remove_linear_dep_,mf;threshold;lindep;cholesky_threshold;force_pivoted_cholesky,scf_remove_linear_dep_,Remove linear dependencies of the basis in an SCF object,scf
+scf_remove_linear_dep,pyscf.scf.remove_linear_dep,function,pyscf.scf.remove_linear_dep,mf;threshold;lindep;cholesky_threshold;force_pivoted_cholesky,scf_remove_linear_dep_,Remove linear dependencies of the basis in an SCF object,scf
+scf_RKS,pyscf.scf.RKS,constructor,pyscf.scf.RKS,mol,scf_RKS,Restricted Kohn-Sham,scf
+scf_ROKS,pyscf.scf.ROKS,constructor,pyscf.scf.ROKS,mol,scf_ROKS,Restricted open-shell Kohn-Sham,scf
+scf_sfx2c1e,pyscf.scf.sfx2c1e,function,pyscf.scf.sfx2c1e,mf,scf_sfx2c1e,spin-free (the scalar part) X2C with 1-electron X-matrix,scf
+scf_sfx2c,pyscf.scf.sfx2c,function,pyscf.scf.sfx2c,mf,scf_sfx2c1e,spin-free (the scalar part) X2C with 1-electron X-matrix,scf
+scf_smearing,pyscf.scf.smearing,function,pyscf.scf.smearing,mf;sigma;method;mu0;fix_spin,scf_smearing,Fractional occupations by Fermi or Gaussian smearing,scf
+scf_smearing_,pyscf.scf.smearing_,function,pyscf.scf.smearing_,mf,scf_smearing_,"Fractional occupations by smearing, modifying the SCF object in place",scf
+scf_spin_square,pyscf.scf.spin_square,function,pyscf.scf.spin_square,mo;s,scf_spin_square,Spin square and multiplicity of UHF determinant,scf
+scf_UKS,pyscf.scf.UKS,constructor,pyscf.scf.UKS,mol,scf_UKS,Unrestricted Kohn-Sham,scf
+scf_X2C,pyscf.scf.X2C,constructor,pyscf.scf.X2C,mol,scf_X2C,X2C Hartree-Fock,scf
+scf_X2C_HF,pyscf.scf.X2C_HF,constructor,pyscf.scf.X2C_HF,mol,scf_X2C,X2C Hartree-Fock,scf
+adc_ADC,pyscf.adc.ADC,constructor,pyscf.adc.ADC,mf;frozen;mo_coeff;mo_occ;mo_energy;f_ov,adc_ADC,Ground state calculations,adc
+adc_ADC2FNO,pyscf.adc.ADC2FNO,constructor,pyscf.adc.ADC2FNO,mf;frozen;mo_coeff;mo_occ;mo_energy;f_ov,adc_ADC2FNO,Unrestricted ADC-based frozen natural orbital (FNO) generator,adc
+adc_RADC,pyscf.adc.RADC,constructor,pyscf.adc.RADC,mf;frozen;mo_coeff;mo_occ;mo_energy,adc_RADC,Ground state calculations,adc
+adc_UADC,pyscf.adc.UADC,constructor,pyscf.adc.UADC,mf;frozen;mo_coeff;mo_occ;mo_energy;f_ov,adc_UADC,Ground state calculations,adc
+agf2_AGF2,pyscf.agf2.AGF2,constructor,pyscf.agf2.AGF2,mf;nmom;frozen;mo_energy;mo_coeff;mo_occ,agf2_AGF2,Restricted AGF2 with canonical HF reference,agf2
+agf2_AuxiliarySpace,pyscf.agf2.AuxiliarySpace,constructor,pyscf.agf2.AuxiliarySpace,energy;coupling;chempot,agf2_AuxiliarySpace,"Simple container to hold the energies, couplings and chemical potential associated...",agf2
+agf2_GreensFunction,pyscf.agf2.GreensFunction,constructor,pyscf.agf2.GreensFunction,energy;coupling;chempot,agf2_GreensFunction,Defines a Green's function represented as a AuxiliarySpace object,agf2
+agf2_RAGF2,pyscf.agf2.RAGF2,constructor,pyscf.agf2.RAGF2,mf;nmom;frozen;mo_energy;mo_coeff;mo_occ,agf2_RAGF2,Restricted AGF2 with canonical HF reference,agf2
+agf2_SelfEnergy,pyscf.agf2.SelfEnergy,constructor,pyscf.agf2.SelfEnergy,energy;coupling;chempot,agf2_SelfEnergy,Defines a self-energy represented as a AuxiliarySpace object,agf2
+agf2_UAGF2,pyscf.agf2.UAGF2,constructor,pyscf.agf2.UAGF2,mf;nmom;frozen;mo_energy;mo_coeff;mo_occ,agf2_UAGF2,Unrestricted AGF2 with canonical HF reference,agf2
+ao2mo_full,pyscf.ao2mo.full,function,pyscf.ao2mo.full,eri_or_mol;mo_coeff;erifile;dataname;intor,ao2mo_full,MO integral transformation,ao2mo
+ao2mo_general,pyscf.ao2mo.general,function,pyscf.ao2mo.general,eri_or_mol;mo_coeffs;erifile;dataname;intor,ao2mo_general,"Given four sets of orbitals corresponding to the four MO indices, transfer arbitrary...",ao2mo
+ao2mo_get_ao_eri,pyscf.ao2mo.get_ao_eri,function,pyscf.ao2mo.get_ao_eri,mol,ao2mo_get_ao_eri,2-electron integrals in AO basis,ao2mo
+ao2mo_kernel,pyscf.ao2mo.kernel,function,pyscf.ao2mo.kernel,eri_or_mol;mo_coeffs;erifile;dataname;intor,ao2mo_kernel,"Transfer arbitrary spherical AO integrals to MO integrals, for given orbitals or four...",ao2mo
+ao2mo_get_mo_eri,pyscf.ao2mo.get_mo_eri,function,pyscf.ao2mo.get_mo_eri,eri_or_mol;mo_coeffs;erifile;dataname;intor,ao2mo_kernel,"Transfer arbitrary spherical AO integrals to MO integrals, for given orbitals or four...",ao2mo
+ao2mo_load,pyscf.ao2mo.load,constructor,pyscf.ao2mo.load,eri;dataname,ao2mo_load,load 2e integrals from hdf5 file,ao2mo
+ao2mo_restore,pyscf.ao2mo.restore,function,pyscf.ao2mo.restore,symmetry;eri;norb;tao,ao2mo_restore,Convert the 2e integrals (in Chemist's notation) between different level of...,ao2mo
+cc_BCCD,pyscf.cc.BCCD,constructor,pyscf.cc.BCCD,mf;frozen;u;conv_tol_normu;max_cycle;diis;canonicalization,cc_BCCD,Brueckner coupled-cluster doubles (BCCD),cc
+cc_CCSD,pyscf.cc.CCSD,constructor,pyscf.cc.CCSD,mf;frozen;mo_coeff;mo_occ,cc_CCSD,restricted CCSD,cc
+cc_CCSDT,pyscf.cc.CCSDT,constructor,pyscf.cc.CCSDT,mf;frozen;mo_coeff;mo_occ;compact_tamps,cc_CCSDT,RHF-CCSDT with T3 amplitudes stored only for the i <= j <= k index combinations,cc
+cc_CCSDTQ,pyscf.cc.CCSDTQ,constructor,pyscf.cc.CCSDTQ,mf;frozen;mo_coeff;mo_occ;compact_tamps,cc_CCSDTQ,RHF-CCSDTQ with T4 amplitudes stored only for the i <= j <= k <= l index combinations,cc
+cc_FNOCCSD,pyscf.cc.FNOCCSD,constructor,pyscf.cc.FNOCCSD,mf;thresh;pct_occ;nvir_act;frozen,cc_FNOCCSD,Frozen natural orbital CCSD,cc
+cc_GCCSD,pyscf.cc.GCCSD,constructor,pyscf.cc.GCCSD,mf;frozen;mo_coeff;mo_occ,cc_GCCSD,Generalized (spin-orbital) CCSD,cc
+cc_QCISD,pyscf.cc.QCISD,constructor,pyscf.cc.QCISD,mf;frozen;mo_coeff;mo_occ,cc_QCISD,restricted QCISD,cc
+cc_RCCSD,pyscf.cc.RCCSD,constructor,pyscf.cc.RCCSD,mf;frozen;mo_coeff;mo_occ,cc_RCCSD,restricted CCSD,cc
+cc_RCCSDT,pyscf.cc.RCCSDT,constructor,pyscf.cc.RCCSDT,mf;frozen;mo_coeff;mo_occ;compact_tamps,cc_RCCSDT,RHF-CCSDT with T3 amplitudes stored only for the i <= j <= k index combinations,cc
+cc_RCCSDTQ,pyscf.cc.RCCSDTQ,constructor,pyscf.cc.RCCSDTQ,mf;frozen;mo_coeff;mo_occ;compact_tamps,cc_RCCSDTQ,RHF-CCSDTQ with T4 amplitudes stored only for the i <= j <= k <= l index combinations,cc
+cc_RQCISD,pyscf.cc.RQCISD,constructor,pyscf.cc.RQCISD,mf;frozen;mo_coeff;mo_occ,cc_RQCISD,restricted QCISD,cc
+cc_UCCSD,pyscf.cc.UCCSD,constructor,pyscf.cc.UCCSD,mf;frozen;mo_coeff;mo_occ,cc_UCCSD,Unrestricted CCSD,cc
+cc_UCCSDT,pyscf.cc.UCCSDT,constructor,pyscf.cc.UCCSDT,mf;frozen;mo_coeff;mo_occ;compact_tamps,cc_UCCSDT,"UHF-CCSDT with symmetry-unique T3 storage: - t3_aaa, t3_bbb:  i < j < k, a < b < c -...",cc
+ci_CISD,pyscf.ci.CISD,constructor,pyscf.ci.CISD,mf;frozen;mo_coeff;mo_occ,ci_CISD,restricted CISD,ci
+ci_GCISD,pyscf.ci.GCISD,constructor,pyscf.ci.GCISD,mf;frozen;mo_coeff;mo_occ,ci_GCISD,Generalized (spin-orbital) CISD,ci
+ci_QCISD,pyscf.ci.QCISD,constructor,pyscf.ci.QCISD,mf;frozen;mo_coeff;mo_occ,ci_QCISD,restricted QCISD,ci
+ci_RCISD,pyscf.ci.RCISD,constructor,pyscf.ci.RCISD,mf;frozen;mo_coeff;mo_occ,ci_RCISD,Restricted CISD,ci
+ci_RQCISD,pyscf.ci.RQCISD,constructor,pyscf.ci.RQCISD,mf;frozen;mo_coeff;mo_occ,ci_RQCISD,restricted QCISD,ci
+ci_UCISD,pyscf.ci.UCISD,constructor,pyscf.ci.UCISD,mf;frozen;mo_coeff;mo_occ,ci_UCISD,Unrestricted CISD,ci
+df_aug_etb,pyscf.df.aug_etb,function,pyscf.df.aug_etb,mol;beta,df_aug_etb,To generate the even-tempered auxiliary Gaussian basis,df
+df_autoabs,pyscf.df.autoabs,function,pyscf.df.autoabs,mol,df_autoabs,Create a Coulomb fitting basis set for the given orbital basis set,df
+df_autoaux,pyscf.df.autoaux,function,pyscf.df.autoaux,mol,df_autoaux,Create an auxiliary basis set for the given orbital basis set using the Auto-Aux algorithm,df
+df_density_fit,pyscf.df.density_fit,function,pyscf.df.density_fit,obj,df_density_fit,"Given SCF/MCSCF or post-HF object, use density fitting technique to approximate the 2e...",df
+df_DF,pyscf.df.DF,constructor,pyscf.df.DF,mol;auxbasis,df_DF,Object to hold 3-index tensor,df
+df_GDF,pyscf.df.GDF,constructor,pyscf.df.GDF,mol;auxbasis,df_DF,Object to hold 3-index tensor,df
+df_DF4C,pyscf.df.DF4C,constructor,pyscf.df.DF4C,mol;auxbasis,df_DF4C,Relativistic 4-component,df
+df_GDF4C,pyscf.df.GDF4C,constructor,pyscf.df.GDF4C,mol;auxbasis,df_DF4C,Relativistic 4-component,df
+df_load,pyscf.df.load,constructor,pyscf.df.load,eri;dataname,df_load,load 3c2e integrals from hdf5 file,df
+df_make_auxbasis,pyscf.df.make_auxbasis,function,pyscf.df.make_auxbasis,mol;xc;mp2fit,df_make_auxbasis,"Depending on the orbital basis, generating even-tempered Gaussians or the optimized...",df
+df_make_auxmol,pyscf.df.make_auxmol,function,pyscf.df.make_auxmol,mol;auxbasis,df_make_auxmol,Generate a fake Mole object which uses the density fitting auxbasis as the basis sets,df
+dft_becke_atomic_radii_adjust,pyscf.dft.becke_atomic_radii_adjust,function,pyscf.dft.becke_atomic_radii_adjust,mol;atomic_radii,dft_becke_atomic_radii_adjust,Becke atomic radii adjust function,dft
+dft_delley,pyscf.dft.delley,function,pyscf.dft.delley,n,dft_delley,B,dft
+dft_density_fit,pyscf.dft.density_fit,function,pyscf.dft.density_fit,obj,dft_density_fit,"Given SCF/MCSCF or post-HF object, use density fitting technique to approximate the 2e...",dft
+dft_DKS,pyscf.dft.DKS,constructor,pyscf.dft.DKS,mol;xc,dft_DKS,Kramers unrestricted Dirac-Kohn-Sham,dft
+dft_gauss_chebyshev,pyscf.dft.gauss_chebyshev,function,pyscf.dft.gauss_chebyshev,n,dft_gauss_chebyshev,"Gauss-Chebyshev [JCP 108, 3226 (1998); DOI:10.1063/1.475719) radial grids",dft
+dft_GKS,pyscf.dft.GKS,constructor,pyscf.dft.GKS,mol;xc,dft_GKS,Generalized Kohn-Sham,dft
+dft_GKS3C,pyscf.dft.GKS3C,constructor,pyscf.dft.GKS3C,mol;method,dft_GKS3C,Generalized Kohn-ShamCreate a GKS object with the composite 3c method applied,dft
+dft_Grids,pyscf.dft.Grids,constructor,pyscf.dft.Grids,mol,dft_Grids,Atomic grids for DFT numerical integration,dft
+dft_KohnShamDFT,pyscf.dft.KohnShamDFT,constructor,pyscf.dft.KohnShamDFT,xc,dft_KohnShamDFT,Kohn-Sham DFT mixin class,dft
+dft_KS,pyscf.dft.KS,constructor,pyscf.dft.KS,mol;xc,dft_KS,A wrap function to create DFT object (RKS or UKS),dft
+dft_DFT,pyscf.dft.DFT,constructor,pyscf.dft.DFT,mol;xc,dft_KS,A wrap function to create DFT object (RKS or UKS),dft
+dft_mura_knowles,pyscf.dft.mura_knowles,function,pyscf.dft.mura_knowles,n;charge,dft_mura_knowles,"Mura-Knowles [JCP 104, 9848 (1996); DOI:10.1063/1.471749] log3 quadrature radial grids",dft
+dft_nwchem_prune,pyscf.dft.nwchem_prune,function,pyscf.dft.nwchem_prune,nuc;rads;n_ang;radii,dft_nwchem_prune,NWChem,dft
+dft_original_becke,pyscf.dft.original_becke,function,pyscf.dft.original_becke,g,dft_original_becke,"Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033",dft
+dft_RDKS,pyscf.dft.RDKS,constructor,pyscf.dft.RDKS,mol;xc,dft_RDKS,Kramers restricted Dirac-Kohn-Sham,dft
+dft_RKS,pyscf.dft.RKS,constructor,pyscf.dft.RKS,mol;xc,dft_RKS,Restricted Kohn-Sham SCF base class,dft
+dft_RKS3C,pyscf.dft.RKS3C,constructor,pyscf.dft.RKS3C,mol;method,dft_RKS3C,Restricted Kohn-Sham SCF base class,dft
+dft_RKSpU,pyscf.dft.RKSpU,constructor,pyscf.dft.RKSpU,mol;xc,dft_RKSpU,DFT+U for RKS,dft
+dft_ROKS,pyscf.dft.ROKS,constructor,pyscf.dft.ROKS,mol;xc,dft_ROKS,Restricted open-shell Kohn-Sham See pyscf/dft/rks.py RKS class for the usage of the...,dft
+dft_ROKS3C,pyscf.dft.ROKS3C,constructor,pyscf.dft.ROKS3C,mol;method,dft_ROKS3C,Restricted open-shell Kohn-Sham See pyscf/dft/rks.py RKS class for the usage of the...,dft
+dft_sg1_prune,pyscf.dft.sg1_prune,function,pyscf.dft.sg1_prune,nuc;rads;n_ang;radii,dft_sg1_prune,"SG1, CPL, 209, 506",dft
+dft_stratmann,pyscf.dft.stratmann,function,pyscf.dft.stratmann,g,dft_stratmann,"Stratmann, Scuseria, Frisch",dft
+dft_treutler_ahlrichs,pyscf.dft.treutler_ahlrichs,function,pyscf.dft.treutler_ahlrichs,n;chg,dft_treutler_ahlrichs,"Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids",dft
+dft_treutler,pyscf.dft.treutler,function,pyscf.dft.treutler,n;chg,dft_treutler_ahlrichs,"Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids",dft
+dft_treutler_atomic_radii_adjust,pyscf.dft.treutler_atomic_radii_adjust,function,pyscf.dft.treutler_atomic_radii_adjust,mol;atomic_radii,dft_treutler_atomic_radii_adjust,"Treutler atomic radii adjust function: [JCP 102, 346 (1995); DOI:10.1063/1.469408]",dft
+dft_treutler_prune,pyscf.dft.treutler_prune,function,pyscf.dft.treutler_prune,nuc;rads;n_ang;radii,dft_treutler_prune,Treutler-Ahlrichs,dft
+dft_UDKS,pyscf.dft.UDKS,constructor,pyscf.dft.UDKS,mol;xc,dft_UDKS,Kramers unrestricted Dirac-Kohn-Sham,dft
+dft_UKS,pyscf.dft.UKS,constructor,pyscf.dft.UKS,mol;xc,dft_UKS,Unrestricted Kohn-Sham See pyscf/dft/rks.py RKS class for document of the attributes,dft
+dft_UKS3C,pyscf.dft.UKS3C,constructor,pyscf.dft.UKS3C,mol;method,dft_UKS3C,Unrestricted Kohn-Sham See pyscf/dft/rks.py RKS class for document of the...,dft
+dft_UKSpU,pyscf.dft.UKSpU,constructor,pyscf.dft.UKSpU,mol;xc,dft_UKSpU,UKSpU class adapted for PBCs with k-point sampling,dft
+dft_X2C,pyscf.dft.X2C,constructor,pyscf.dft.X2C,mol,dft_X2C,X2C Kohn-Sham,dft
+dft_X2C_KS,pyscf.dft.X2C_KS,constructor,pyscf.dft.X2C_KS,mol,dft_X2C,X2C Kohn-Sham,dft
+eph_EPH,pyscf.eph.EPH,constructor,pyscf.eph.EPH,mf,eph_EPH,EPH for restricted Hartree Fock,eph
+fci_as_SCIvector,pyscf.fci.as_SCIvector,function,pyscf.fci.as_SCIvector,civec;ci_strs,fci_as_SCIvector,Attach the alpha and beta strings to selected CI coefficients,fci
+fci_FCI,pyscf.fci.FCI,constructor,pyscf.fci.FCI,mol_or_mf;mo;singlet,fci_FCI,FCI solver,fci
+fci_FCIvector,pyscf.fci.FCIvector,constructor,pyscf.fci.FCIvector,shape;dtype;buffer;offset;strides;order,fci_FCIvector,An 2D np array for FCI coefficients,fci
+fci_make_diag_precond,pyscf.fci.make_diag_precond,function,pyscf.fci.make_diag_precond,hdiag;pspaceig;pspaceci;addr;level_shift,fci_make_diag_precond,Returns a diagonal preconditioner function for the Davidson solver of FCI,fci
+fci_make_pspace_precond,pyscf.fci.make_pspace_precond,function,pyscf.fci.make_pspace_precond,hdiag;pspaceig;pspaceci;addr;level_shift,fci_make_pspace_precond,"Returns a preconditioner function f(r, e, x0) for the Davidson solver of FCI that uses...",fci
+fci_reorder_rdm,pyscf.fci.reorder_rdm,function,pyscf.fci.reorder_rdm,rdm1;rdm2;inplace,fci_reorder_rdm,Converts the 2-particle density matrix from the intermediate ordering of the FCI...,fci
+fci_SCIvector,pyscf.fci.SCIvector,constructor,pyscf.fci.SCIvector,shape;dtype;buffer;offset;strides;order,fci_SCIvector,An 2D np array for selected CI coefficients,fci
+fci_SelectedCI,pyscf.fci.SelectedCI,constructor,pyscf.fci.SelectedCI,mol,fci_SelectedCI,Full CI solver,fci
+fci_SCI,pyscf.fci.SCI,constructor,pyscf.fci.SCI,mol,fci_SelectedCI,Full CI solver,fci
+fci_solver,pyscf.fci.solver,function,pyscf.fci.solver,mol;singlet;symm,fci_solver,Returns an FCI solver object chosen by symmetry and spin,fci
+fci_spin_square,pyscf.fci.spin_square,function,pyscf.fci.spin_square,fcivec;norb;nelec;mo_coeff;ovlp;fcisolver,fci_spin_square,General spin square operator,fci
+geomopt_as_pyscf_method,pyscf.geomopt.as_pyscf_method,function,pyscf.geomopt.as_pyscf_method,mol;scan_function,geomopt_as_pyscf_method,"Creat an wrapper for the given scan_function, to make it work as a pyscf gradients scanner",geomopt
+geomopt_optimize,pyscf.geomopt.optimize,function,pyscf.geomopt.optimize,method,geomopt_optimize,Optimize the geometry with geomeTRIC (or PyBerny if geomeTRIC is missing),geomopt
+grad_DHF,pyscf.grad.DHF,constructor,pyscf.grad.DHF,scf_method,grad_DHF,Unrestricted Dirac-Hartree-Fock gradients,grad
+grad_GHF,pyscf.grad.GHF,constructor,pyscf.grad.GHF,method,grad_GHF,Non-relativistic generalized Hartree-Fock gradients,grad
+grad_GKS,pyscf.grad.GKS,constructor,pyscf.grad.GKS,mf,grad_GKS,Non-relativistic generalized Kohn-Sham gradients,grad
+grad_grad_nuc,pyscf.grad.grad_nuc,function,pyscf.grad.grad_nuc,mol;atmlst,grad_grad_nuc,Derivatives of nuclear repulsion energy wrt nuclear coordinates,grad
+grad_RHF,pyscf.grad.RHF,constructor,pyscf.grad.RHF,method,grad_RHF,Non-relativistic restricted Hartree-Fock gradients,grad
+grad_RKS,pyscf.grad.RKS,constructor,pyscf.grad.RKS,mf,grad_RKS,Non-relativistic restricted Hartree-Fock gradients,grad
+grad_ROHF,pyscf.grad.ROHF,constructor,pyscf.grad.ROHF,method,grad_ROHF,Non-relativistic restricted open-shell Hartree-Fock gradients,grad
+grad_ROKS,pyscf.grad.ROKS,constructor,pyscf.grad.ROKS,mf,grad_ROKS,Non-relativistic ROHF gradients,grad
+grad_UHF,pyscf.grad.UHF,constructor,pyscf.grad.UHF,method,grad_UHF,Non-relativistic unrestricted Hartree-Fock gradients,grad
+grad_UKS,pyscf.grad.UKS,constructor,pyscf.grad.UKS,mf,grad_UKS,Non-relativistic unrestricted Hartree-Fock gradients,grad
+gw_GW,pyscf.gw.GW,constructor,pyscf.gw.GW,mf;freq_int;frozen;tdmf,gw_GW,"GW approximation (frequency integration 'ac', 'cd' or 'exact')",gw
+hessian_hess_nuc,pyscf.hessian.hess_nuc,function,pyscf.hessian.hess_nuc,mol;atmlst,hessian_hess_nuc,Nuclear-repulsion contribution to the Hessian,hessian
+hessian_RHF,pyscf.hessian.RHF,constructor,pyscf.hessian.RHF,scf_method,hessian_RHF,Non-relativistic restricted Hartree-Fock hessian,hessian
+hessian_UHF,pyscf.hessian.UHF,constructor,pyscf.hessian.UHF,scf_method,hessian_UHF,Non-relativistic UHF hessian,hessian
+lo_Boys,pyscf.lo.Boys,constructor,pyscf.lo.Boys,mol;mo_coeff,lo_Boys,Base class oflocalization optimizer that maximizes the orbital dipole,lo
+lo_BF,pyscf.lo.BF,constructor,pyscf.lo.BF,mol;mo_coeff,lo_Boys,Base class oflocalization optimizer that maximizes the orbital dipole,lo
+lo_cholesky_mos,pyscf.lo.cholesky_mos,function,pyscf.lo.cholesky_mos,mo_coeff,lo_cholesky_mos,Calculates localized orbitals through a pivoted Cholesky factorization of the density...,lo
+lo_EdmistonRuedenberg,pyscf.lo.EdmistonRuedenberg,constructor,pyscf.lo.EdmistonRuedenberg,mol;mo_coeff,lo_EdmistonRuedenberg,"For most methods, there are three stream functions to pipe computing stream:",lo
+lo_ER,pyscf.lo.ER,constructor,pyscf.lo.ER,mol;mo_coeff,lo_EdmistonRuedenberg,"For most methods, there are three stream functions to pipe computing stream:",lo
+lo_lowdin,pyscf.lo.lowdin,function,pyscf.lo.lowdin,s,lo_lowdin,new basis is |mu> c^{lowdin}_{mu i},lo
+lo_orth_ao,pyscf.lo.orth_ao,function,pyscf.lo.orth_ao,mf_or_mol;method;pre_orth_ao;s;adjust_phase,lo_orth_ao,Orthogonalize AOs,lo
+lo_PipekMezey,pyscf.lo.PipekMezey,constructor,pyscf.lo.PipekMezey,mol;mo_coeff;pop_method;kpt,lo_PipekMezey,The Pipek-Mezey localization optimizer that maximizes the orbital population using...,lo
+lo_PM,pyscf.lo.PM,constructor,pyscf.lo.PM,mol;mo_coeff;pop_method;kpt,lo_PipekMezey,The Pipek-Mezey localization optimizer that maximizes the orbital population using...,lo
+lo_PipekMezeyComplex,pyscf.lo.PipekMezeyComplex,constructor,pyscf.lo.PipekMezeyComplex,mol;mo_coeff;pop_method;kpt,lo_PipekMezeyComplex,The Pipek-Mezey localization optimizer that maximizes the orbital population using...,lo
+lo_PMComplex,pyscf.lo.PMComplex,constructor,pyscf.lo.PMComplex,mol;mo_coeff;pop_method;kpt,lo_PipekMezeyComplex,The Pipek-Mezey localization optimizer that maximizes the orbital population using...,lo
+lo_schmidt,pyscf.lo.schmidt,function,pyscf.lo.schmidt,s,lo_schmidt,Gram-Schmidt orthogonalization from an overlap matrix,lo
+lo_set_atom_conf,pyscf.lo.set_atom_conf,function,pyscf.lo.set_atom_conf,element;description,lo_set_atom_conf,"Change the default atomic core and valence configuration to the one given by ""description""",lo
+lo_vec_lowdin,pyscf.lo.vec_lowdin,function,pyscf.lo.vec_lowdin,c;s,lo_vec_lowdin,"lowdin orth for the metric c.T*s*c and get x, then c*x",lo
+lo_vec_schmidt,pyscf.lo.vec_schmidt,function,pyscf.lo.vec_schmidt,c;s,lo_vec_schmidt,"schmidt orth for the metric c.T*s*c and get x, then c*x",lo
+mcpdft_CASCIPDFT,pyscf.mcpdft.CASCIPDFT,function,pyscf.mcpdft.CASCIPDFT,mc_or_mf_or_mol;ot;ncas;nelecas;ncore,mcpdft_CASCIPDFT,Creates a multiconfiguration pair-density functional theory (MC-PDFT) object based on...,mcpdft
+mcpdft_CASCI,pyscf.mcpdft.CASCI,function,pyscf.mcpdft.CASCI,mc_or_mf_or_mol;ot;ncas;nelecas;ncore,mcpdft_CASCIPDFT,PySCF function,mcpdft
+mcpdft_CASSCFPDFT,pyscf.mcpdft.CASSCFPDFT,function,pyscf.mcpdft.CASSCFPDFT,mc_or_mf_or_mol;ot;ncas;nelecas;ncore;frozen,mcpdft_CASSCFPDFT,Creates a multiconfiguration pair-density functional theory (MC-PDFT) object based on...,mcpdft
+mcpdft_CASSCF,pyscf.mcpdft.CASSCF,function,pyscf.mcpdft.CASSCF,mc_or_mf_or_mol;ot;ncas;nelecas;ncore;frozen,mcpdft_CASSCFPDFT,PySCF function,mcpdft
+mcpdft_get_mcpdft_child_class,pyscf.mcpdft.get_mcpdft_child_class,function,pyscf.mcpdft.get_mcpdft_child_class,mc;ot,mcpdft_get_mcpdft_child_class,Converts an existing CASCI/CASSCF object into an MC-PDFT object,mcpdft
+mcpdft_hyb,pyscf.mcpdft.hyb,function,pyscf.mcpdft.hyb,xc_code;hyb;hyb_type,mcpdft_hyb,"Convenience function to write ""hybrid"" xc functional in terms of only one parameter",mcpdft
+mcpdft_MultiStateMCPDFTSolver,pyscf.mcpdft.MultiStateMCPDFTSolver,constructor,pyscf.mcpdft.MultiStateMCPDFTSolver,,mcpdft_MultiStateMCPDFTSolver,Empty marker (tag) class with no attributes or methods,mcpdft
+mcscf_approx_hessian,pyscf.mcscf.approx_hessian,function,pyscf.mcscf.approx_hessian,casscf;auxbasis;with_df,mcscf_approx_hessian,Approximate the orbital hessian with density fitting integrals,mcscf
+mcscf_cas_natorb,pyscf.mcscf.cas_natorb,function,pyscf.mcscf.cas_natorb,casscf;mo_coeff;ci;sort,mcscf_cas_natorb,Natural orbitals in CAS space,mcscf
+mcscf_CASCI,pyscf.mcscf.CASCI,constructor,pyscf.mcscf.CASCI,mf_or_mol;ncas;nelecas;ncore,mcscf_CASCI,Complete active space configuration interaction (CASCI),mcscf
+mcscf_RCASCI,pyscf.mcscf.RCASCI,constructor,pyscf.mcscf.RCASCI,mf_or_mol;ncas;nelecas;ncore,mcscf_CASCI,Complete active space configuration interaction (CASCI),mcscf
+mcscf_caslst_by_irrep,pyscf.mcscf.caslst_by_irrep,function,pyscf.mcscf.caslst_by_irrep,casscf;mo_coeff;cas_irrep_nocc;cas_irrep_ncore;s;base,mcscf_caslst_by_irrep,"Given number of active orbitals for each irrep, return the orbital indices of active space",mcscf
+mcscf_CASSCF,pyscf.mcscf.CASSCF,constructor,pyscf.mcscf.CASSCF,mf_or_mol;ncas;nelecas;ncore;frozen,mcscf_CASSCF,Complete active space SCF (CASSCF),mcscf
+mcscf_RCASSCF,pyscf.mcscf.RCASSCF,constructor,pyscf.mcscf.RCASSCF,mf_or_mol;ncas;nelecas;ncore;frozen,mcscf_CASSCF,Complete active space SCF (CASSCF),mcscf
+mcscf_density_fit,pyscf.mcscf.density_fit,function,pyscf.mcscf.density_fit,mc;auxbasis;with_df,mcscf_density_fit,Density fitting for a CASCI or CASSCF object,mcscf
+mcscf_DFCASCI,pyscf.mcscf.DFCASCI,constructor,pyscf.mcscf.DFCASCI,mf_or_mol;ncas;nelecas;auxbasis;ncore,mcscf_DFCASCI,Density-fitted CASCI,mcscf
+mcscf_DFCASSCF,pyscf.mcscf.DFCASSCF,constructor,pyscf.mcscf.DFCASSCF,mf_or_mol;ncas;nelecas;auxbasis;ncore;frozen,mcscf_DFCASSCF,Density-fitted CASSCF,mcscf
+mcscf_get_fock,pyscf.mcscf.get_fock,function,pyscf.mcscf.get_fock,casscf;mo_coeff;ci,mcscf_get_fock,Generalized Fock matrix in AO representation,mcscf
+mcscf_get_spin_square,pyscf.mcscf.get_spin_square,function,pyscf.mcscf.get_spin_square,casdm1;casdm2,mcscf_get_spin_square,"Computes the expectation value of the total spin squared, <S^2>, from the active-space...",mcscf
+mcscf_make_natural_orbitals,pyscf.mcscf.make_natural_orbitals,function,pyscf.mcscf.make_natural_orbitals,method_obj,mcscf_make_natural_orbitals,Make natural orbitals from a general PySCF method object,mcscf
+mcscf_make_rdm1,pyscf.mcscf.make_rdm1,function,pyscf.mcscf.make_rdm1,casscf;mo_coeff;ci,mcscf_make_rdm1,One-particle density matrix in AO representation,mcscf
+mcscf_make_rdm12,pyscf.mcscf.make_rdm12,function,pyscf.mcscf.make_rdm12,casscf;mo_coeff;ci,mcscf_make_rdm12,Computes the spin-traced one- and two-particle density matrices of a spin-restricted...,mcscf
+mcscf_make_rdm1s,pyscf.mcscf.make_rdm1s,function,pyscf.mcscf.make_rdm1s,casscf;mo_coeff;ci,mcscf_make_rdm1s,Alpha and beta one-particle density matrices in AO representation,mcscf
+mcscf_make_spin_casdm1,pyscf.mcscf.make_spin_casdm1,function,pyscf.mcscf.make_spin_casdm1,casdm1;casdm2;spin;nelec,mcscf_make_spin_casdm1,Computes the one-particle spin density matrix of the active space from the spin-traced...,mcscf
+mcscf_map2hf,pyscf.mcscf.map2hf,function,pyscf.mcscf.map2hf,casscf;mf_mo;base;tol,mcscf_map2hf,The overlap between the CASSCF optimized orbitals and the canonical HF orbitals,mcscf
+mcscf_newton,pyscf.mcscf.newton,function,pyscf.mcscf.newton,mc,mcscf_newton,Second-order (Newton) solver for a CASSCF object,mcscf
+mcscf_project_init_guess,pyscf.mcscf.project_init_guess,function,pyscf.mcscf.project_init_guess,casscf;mo_init;prev_mol;priority;use_hf_core,mcscf_project_init_guess,Project the given initial guess to the current CASSCF problem giving using a sequence...,mcscf
+mcscf_project_init_guess_old,pyscf.mcscf.project_init_guess_old,function,pyscf.mcscf.project_init_guess_old,casscf;init_mo;prev_mol,mcscf_project_init_guess_old,Project the given initial guess to the current CASSCF problem,mcscf
+mcscf_select_mo_by_irrep,pyscf.mcscf.select_mo_by_irrep,function,pyscf.mcscf.select_mo_by_irrep,casscf;cas_occ_num;mo;base,mcscf_select_mo_by_irrep,Obsolete,mcscf
+mcscf_sort_mo,pyscf.mcscf.sort_mo,function,pyscf.mcscf.sort_mo,casscf;mo_coeff;caslst;base,mcscf_sort_mo,Pick orbitals for CAS space,mcscf
+mcscf_sort_mo_by_irrep,pyscf.mcscf.sort_mo_by_irrep,function,pyscf.mcscf.sort_mo_by_irrep,casscf;mo_coeff;cas_irrep_nocc;cas_irrep_ncore;s,mcscf_sort_mo_by_irrep,"Given number of active orbitals for each irrep, construct the mo initial guess for CASSCF",mcscf
+mcscf_spin_square,pyscf.mcscf.spin_square,function,pyscf.mcscf.spin_square,casscf;mo_coeff;ci;ovlp,mcscf_spin_square,Spin square of the UHF-CASSCF wavefunction,mcscf
+mcscf_state_average,pyscf.mcscf.state_average,function,pyscf.mcscf.state_average,casscf;weights;wfnsym,mcscf_state_average,State average over the energy,mcscf
+mcscf_state_average_,pyscf.mcscf.state_average_,function,pyscf.mcscf.state_average_,casscf;weights;wfnsym,mcscf_state_average_,Inplace version of state_average,mcscf
+mcscf_state_average_mix,pyscf.mcscf.state_average_mix,function,pyscf.mcscf.state_average_mix,casscf;fcisolvers;weights,mcscf_state_average_mix,State-average CASSCF over multiple FCI solvers,mcscf
+mcscf_state_average_mix_,pyscf.mcscf.state_average_mix_,function,pyscf.mcscf.state_average_mix_,casscf;fcisolvers;weights,mcscf_state_average_mix_,Inplace version of state_average,mcscf
+mcscf_state_specific_,pyscf.mcscf.state_specific_,function,pyscf.mcscf.state_specific_,casscf;state;wfnsym,mcscf_state_specific_,For excited state,mcscf
+mcscf_state_specific,pyscf.mcscf.state_specific,function,pyscf.mcscf.state_specific,casscf;state;wfnsym,mcscf_state_specific_,For excited state,mcscf
+mcscf_StateAverageFCISolver,pyscf.mcscf.StateAverageFCISolver,constructor,pyscf.mcscf.StateAverageFCISolver,fcibase;weights;wfnsym,mcscf_StateAverageFCISolver,Mixin class that turns an FCI solver into a state-averaged solver,mcscf
+mcscf_StateAverageMCSCF,pyscf.mcscf.StateAverageMCSCF,constructor,pyscf.mcscf.StateAverageMCSCF,my_mc;fcisolver,mcscf_StateAverageMCSCF,Mixin class for state-averaged CASCI/CASSCF objects,mcscf
+mcscf_StateAverageMCSCFSolver,pyscf.mcscf.StateAverageMCSCFSolver,constructor,pyscf.mcscf.StateAverageMCSCFSolver,,mcscf_StateAverageMCSCFSolver,Marker (tag) class that defines no attributes or methods of its own,mcscf
+mcscf_StateAverageMixFCISolver,pyscf.mcscf.StateAverageMixFCISolver,constructor,pyscf.mcscf.StateAverageMixFCISolver,fcisolvers;weights,mcscf_StateAverageMixFCISolver,State-averaged solver built from several FCI solvers (e.g,mcscf
+mcscf_StateAverageMixFCISolver_solver_args,pyscf.mcscf.StateAverageMixFCISolver_solver_args,constructor,pyscf.mcscf.StateAverageMixFCISolver_solver_args,data,mcscf_StateAverageMixFCISolver_solver_args,Container that marks an argument as having one entry per FCI solver,mcscf
+mcscf_StateAverageMixFCISolver_state_args,pyscf.mcscf.StateAverageMixFCISolver_state_args,constructor,pyscf.mcscf.StateAverageMixFCISolver_state_args,data,mcscf_StateAverageMixFCISolver_state_args,Container that marks an argument as having one entry per electronic state (e.g,mcscf
+mcscf_StateSpecificFCISolver,pyscf.mcscf.StateSpecificFCISolver,constructor,pyscf.mcscf.StateSpecificFCISolver,fcibase;state;wfnsym,mcscf_StateSpecificFCISolver,Mixin class that turns an FCI solver into a state-specific solver,mcscf
+mcscf_UCASCI,pyscf.mcscf.UCASCI,constructor,pyscf.mcscf.UCASCI,mf_or_mol;ncas;nelecas;ncore,mcscf_UCASCI,Unrestricted CASCI,mcscf
+mcscf_UCASSCF,pyscf.mcscf.UCASSCF,constructor,pyscf.mcscf.UCASSCF,mf_or_mol;ncas;nelecas;ncore;frozen,mcscf_UCASSCF,Unrestricted CASSCF,mcscf
+md_NVE,pyscf.md.NVE,constructor,pyscf.md.NVE,method,md_NVE,Velocity Verlet algorithm,md
+md_set_seed,pyscf.md.set_seed,function,pyscf.md.set_seed,seed,md_set_seed,Sets the seed for the random number generator used by the md module,md
+mp_GMP2,pyscf.mp.GMP2,constructor,pyscf.mp.GMP2,mf;frozen;mo_coeff;mo_occ,mp_GMP2,Generalized (spin-orbital) MP2,mp
+mp_MP2,pyscf.mp.MP2,constructor,pyscf.mp.MP2,mf;frozen;mo_coeff;mo_occ,mp_MP2,Second-order Moller-Plesset perturbation theory (MP2),mp
+mp_RMP2,pyscf.mp.RMP2,constructor,pyscf.mp.RMP2,mf;frozen;mo_coeff;mo_occ,mp_RMP2,Restricted MP2,mp
+mp_ROMP2,pyscf.mp.ROMP2,constructor,pyscf.mp.ROMP2,mf;frozen;mo_coeff;mo_occ,mp_ROMP2,density-fitted ROMP2 with semi-canonicalized ROHF orbitals,mp
+mp_UMP2,pyscf.mp.UMP2,constructor,pyscf.mp.UMP2,mf;frozen;mo_coeff;mo_occ,mp_UMP2,Unrestricted MP2,mp
+mrpt_NEVPT,pyscf.mrpt.NEVPT,constructor,pyscf.mrpt.NEVPT,mc;root;density_fit,mrpt_NEVPT,Strongly contracted NEVPT2,mrpt
+mrpt_sc_nevpt,pyscf.mrpt.sc_nevpt,function,pyscf.mrpt.sc_nevpt,mc;ci;verbose,mrpt_sc_nevpt,Deprecated,mrpt
+mrpt_NEVPT2,pyscf.mrpt.NEVPT2,function,pyscf.mrpt.NEVPT2,mc;ci;verbose,mrpt_sc_nevpt,PySCF function,mrpt
+pbc_M,pyscf.pbc.M,function,pyscf.pbc.M,,pbc_M,This is a shortcut to build up Cell object,pbc
+qmmm_add_mm_charges,pyscf.qmmm.add_mm_charges,function,pyscf.qmmm.add_mm_charges,scf_method;atoms_or_coords;charges;radii;unit,qmmm_add_mm_charges,Embedding the one-electron (non-relativistic) potential generated by MM point charges...,qmmm
+qmmm_mm_charge,pyscf.qmmm.mm_charge,function,pyscf.qmmm.mm_charge,scf_method;atoms_or_coords;charges;radii;unit,qmmm_add_mm_charges,Embedding the one-electron (non-relativistic) potential generated by MM point charges...,qmmm
+qmmm_add_mm_charges_grad,pyscf.qmmm.add_mm_charges_grad,function,pyscf.qmmm.add_mm_charges_grad,scf_grad;atoms_or_coords;charges;radii;unit,qmmm_add_mm_charges_grad,Apply the MM charges in the QM gradients' method,qmmm
+qmmm_mm_charge_grad,pyscf.qmmm.mm_charge_grad,function,pyscf.qmmm.mm_charge_grad,scf_grad;atoms_or_coords;charges;radii;unit,qmmm_add_mm_charges_grad,Apply the MM charges in the QM gradients' method,qmmm
+qmmm_create_mm_mol,pyscf.qmmm.create_mm_mol,function,pyscf.qmmm.create_mm_mol,atoms_or_coords;charges;radii;unit,qmmm_create_mm_mol,Create an MM object based on the given coordinates and charges of MM particles,qmmm
+qmmm_Mole,pyscf.qmmm.Mole,constructor,pyscf.qmmm.Mole,atoms;charges;zeta,qmmm_Mole,Mole class for MM particles,qmmm
+qmmm_QMMM,pyscf.qmmm.QMMM,constructor,pyscf.qmmm.QMMM,,qmmm_QMMM,Empty marker (mixin) class that PySCF uses to recognize QM/MM methods,qmmm
+qmmm_qmmm_for_scf,pyscf.qmmm.qmmm_for_scf,function,pyscf.qmmm.qmmm_for_scf,method;mm_mol,qmmm_qmmm_for_scf,Add the potential of MM particles to SCF (HF and DFT) method or CASCI method then...,qmmm
+qmmm_qmmm_grad_for_scf,pyscf.qmmm.qmmm_grad_for_scf,function,pyscf.qmmm.qmmm_grad_for_scf,scf_grad,qmmm_qmmm_grad_for_scf,Add the potential of MM particles to SCF (HF and DFT) object and then generate the...,qmmm
+qmmm_QMMMGrad,pyscf.qmmm.QMMMGrad,constructor,pyscf.qmmm.QMMMGrad,scf_grad,qmmm_QMMMGrad,Mixin class with the QM/MM nuclear-gradient methods (MM charges in the...,qmmm
+qmmm_QMMMPostSCF,pyscf.qmmm.QMMMPostSCF,constructor,pyscf.qmmm.QMMMPostSCF,method;mm_mol,qmmm_QMMMPostSCF,Mixin class for post-SCF methods (e.g,qmmm
+qmmm_QMMMSCF,pyscf.qmmm.QMMMSCF,constructor,pyscf.qmmm.QMMMSCF,method;mm_mol,qmmm_QMMMSCF,Mixin class that adds MM point charges (or Gaussian charges) to an SCF method,qmmm
+sgx_SGX,pyscf.sgx.SGX,constructor,pyscf.sgx.SGX,mol;auxbasis,sgx_SGX,Object to perform seminumerical evaluation of J/K matrix,sgx
+sgx_sgx_fit,pyscf.sgx.sgx_fit,function,pyscf.sgx.sgx_fit,mf;auxbasis;with_df;pjs,sgx_sgx_fit,"For the given SCF object, update the J, K matrix constructor with corresponding SGX or...",sgx
+solvent_ddCOSMO,pyscf.solvent.ddCOSMO,function,pyscf.solvent.ddCOSMO,method_or_mol;solvent_obj;dm,solvent_ddCOSMO,Initialize ddCOSMO model,solvent
+solvent_DDCOSMO,pyscf.solvent.DDCOSMO,function,pyscf.solvent.DDCOSMO,method_or_mol;solvent_obj;dm,solvent_ddCOSMO,Initialize ddCOSMO model,solvent
+solvent_ddPCM,pyscf.solvent.ddPCM,function,pyscf.solvent.ddPCM,method_or_mol;solvent_obj;dm,solvent_ddPCM,Initialize ddPCM model,solvent
+solvent_DDPCM,pyscf.solvent.DDPCM,function,pyscf.solvent.DDPCM,method_or_mol;solvent_obj;dm,solvent_ddPCM,Initialize ddPCM model,solvent
+solvent_PCM,pyscf.solvent.PCM,constructor,pyscf.solvent.PCM,method_or_mol;solvent_obj;dm,solvent_PCM,Initialize PCM model,solvent
+solvent_PE,pyscf.solvent.PE,function,pyscf.solvent.PE,method_or_mol;solvent_obj;dm,solvent_PE,Initialize polarizable embedding model,solvent
+solvent_SMD,pyscf.solvent.SMD,constructor,pyscf.solvent.SMD,method_or_mol;solvent_obj;dm,solvent_SMD,Initialize SMD model,solvent
+symm_alias_axes,pyscf.symm.alias_axes,function,pyscf.symm.alias_axes,axes;ref,symm_alias_axes,"Rename axes, make it as close as possible to the ref axes",symm
+symm_argsort_coords,pyscf.symm.argsort_coords,function,pyscf.symm.argsort_coords,coords;decimals;tol,symm_argsort_coords,"Returns the 0-based integer indices that sort the rows of a coordinate matrix, first...",symm
+symm_as_subgroup,pyscf.symm.as_subgroup,function,pyscf.symm.as_subgroup,topgroup;axes;subgroup,symm_as_subgroup,Determines the Abelian subgroup of a point group that PySCF uses (as in...,symm
+symm_casimir_tensors,pyscf.symm.casimir_tensors,function,pyscf.symm.casimir_tensors,r;q;order,symm_casimir_tensors,Computes the charge-weighted Cartesian moment tensor of a set of points,symm
+symm_check_symm,pyscf.symm.check_symm,function,pyscf.symm.check_symm,gpname;atoms;basis,symm_check_symm,Check whether the declared symmetry (gpname) exists in the system,symm
+symm_check_given_symm,pyscf.symm.check_given_symm,function,pyscf.symm.check_given_symm,gpname;atoms;basis,symm_check_symm,Check whether the declared symmetry (gpname) exists in the system,symm
+symm_closest_axes,pyscf.symm.closest_axes,function,pyscf.symm.closest_axes,axes;ref,symm_closest_axes,"Finds which rows of axes are closest to the z, x and y axes of the reference frame ref...",symm
+symm_detect_symm,pyscf.symm.detect_symm,function,pyscf.symm.detect_symm,atoms;basis;verbose,symm_detect_symm,Detect the point group symmetry for given molecule,symm
+symm_direct_prod,pyscf.symm.direct_prod,function,pyscf.symm.direct_prod,orbsym1;orbsym2;groupname,symm_direct_prod,Computes the irreducible representation (irrep ID) of the direct product of every pair...,symm
+symm_dump_symm_adapted_basis,pyscf.symm.dump_symm_adapted_basis,function,pyscf.symm.dump_symm_adapted_basis,mol;so,symm_dump_symm_adapted_basis,Placeholder that is not implemented in PySCF 2.15.0,symm
+symm_eigh,pyscf.symm.eigh,function,pyscf.symm.eigh,h;orbsym,symm_eigh,Solve eigenvalue problem based on the symmetry information for basis,symm
+symm_find_symmetric_mo,pyscf.symm.find_symmetric_mo,function,pyscf.symm.find_symmetric_mo,moso;ovlpso;thr,symm_find_symmetric_mo,Find the list of MO of that thransform like particular irrep,symm
+symm_get_subgroup,pyscf.symm.get_subgroup,function,pyscf.symm.get_subgroup,gpname;axes,symm_get_subgroup,Returns the Abelian subgroup that PySCF uses for a point group (D2h or one of its...,symm
+symm_subgroup,pyscf.symm.subgroup,function,pyscf.symm.subgroup,gpname;axes,symm_get_subgroup,PySCF function,symm
+symm_householder,pyscf.symm.householder,function,pyscf.symm.householder,vec,symm_householder,Returns the 3 x 3 Householder reflection matrix I - 2 v v' for the normalized vector...,symm
+symm_irrep_id2name,pyscf.symm.irrep_id2name,function,pyscf.symm.irrep_id2name,gpname;irrep_id,symm_irrep_id2name,Convert the internal irrep ID to irrep symbol,symm
+symm_irrep_name,pyscf.symm.irrep_name,function,pyscf.symm.irrep_name,pgname;irrep_id,symm_irrep_name,Obsolete,symm
+symm_irrep_name2id,pyscf.symm.irrep_name2id,function,pyscf.symm.irrep_name2id,gpname;symb,symm_irrep_name2id,Convert the irrep symbol to internal irrep ID,symm
+symm_is_identical_geometry,pyscf.symm.is_identical_geometry,function,pyscf.symm.is_identical_geometry,coords1;coords2;weights,symm_is_identical_geometry,A fast check to compare the geometry of two molecules using Casimir tensors,symm
+symm_label_orb_symm,pyscf.symm.label_orb_symm,function,pyscf.symm.label_orb_symm,mol;irrep_name;symm_orb;mo;s;check;tol,symm_label_orb_symm,Label the symmetry of given orbitals,symm
+symm_linearmole_irrep_id2symb,pyscf.symm.linearmole_irrep_id2symb,function,pyscf.symm.linearmole_irrep_id2symb,gpname;irrep_id,symm_linearmole_irrep_id2symb,"Converts an integer irrep ID of the linear-molecule groups ""Dooh"" or ""Coov"" to its...",symm
+symm_linearmole_irrep_symb2id,pyscf.symm.linearmole_irrep_symb2id,function,pyscf.symm.linearmole_irrep_symb2id,gpname;symb,symm_linearmole_irrep_symb2id,"Converts an irrep symbol of the linear-molecule groups ""Dooh"" or ""Coov"" (e.g",symm
+symm_linearmole_symm_adapted_basis,pyscf.symm.linearmole_symm_adapted_basis,function,pyscf.symm.linearmole_symm_adapted_basis,mol;gpname;orig;coordinates,symm_linearmole_symm_adapted_basis,Builds symmetry-adapted linear combinations of the AOs of a linear molecule for the...,symm
+symm_linearmole_symm_descent,pyscf.symm.linearmole_symm_descent,function,pyscf.symm.linearmole_symm_descent,gpname;irrep_id,symm_linearmole_symm_descent,Map irreps to D2h or C2v,symm
+symm_parallel_vectors,pyscf.symm.parallel_vectors,function,pyscf.symm.parallel_vectors,v1;v2;tol,symm_parallel_vectors,Tests whether two 3-vectors are parallel or antiparallel,symm
+symm_rotation_mat,pyscf.symm.rotation_mat,function,pyscf.symm.rotation_mat,vec;theta,symm_rotation_mat,"rotate angle theta along vec new(x,y,z) = R * old(x,y,z)",symm
+symm_route,pyscf.symm.route,function,pyscf.symm.route,target;nelec;orbsym,symm_route,Pick orbitals to form a determinant which has the right symmetry,symm
+symm_shift_atom,pyscf.symm.shift_atom,function,pyscf.symm.shift_atom,atoms;orig;axis,symm_shift_atom,Moves atoms to a new frame,symm
+symm_so3_irrep_id2symb,pyscf.symm.so3_irrep_id2symb,function,pyscf.symm.so3_irrep_id2symb,irrep_id,symm_so3_irrep_id2symb,"Converts an integer irrep ID of the ""SO3"" group (atoms) to its symbol, e.g",symm
+symm_so3_irrep_symb2id,pyscf.symm.so3_irrep_symb2id,function,pyscf.symm.so3_irrep_symb2id,symb,symm_so3_irrep_symb2id,"Converts an irrep symbol of the ""SO3"" group (atoms), such as ""d-2"" or ""p+0"", to its...",symm
+symm_sort_coords,pyscf.symm.sort_coords,function,pyscf.symm.sort_coords,coords;decimals;tol,symm_sort_coords,"Returns the coordinate matrix with its rows sorted by x, then y, then z, using the...",symm
+symm_std_symb,pyscf.symm.std_symb,function,pyscf.symm.std_symb,gpname,symm_std_symb,std_symb('d2h') returns D2h; std_symb('D2H') returns D2h,symm
+symm_symm_adapted_basis,pyscf.symm.symm_adapted_basis,function,pyscf.symm.symm_adapted_basis,mol;gpname;orig;coordinates,symm_symm_adapted_basis,Builds the symmetry-adapted basis (symmetry orbitals as linear combinations of AOs) of...,symm
+symm_symm_identical_atoms,pyscf.symm.symm_identical_atoms,function,pyscf.symm.symm_identical_atoms,gpname;atoms,symm_symm_identical_atoms,Symmetry identical atoms,symm
+symm_symm_ops,pyscf.symm.symm_ops,function,pyscf.symm.symm_ops,gpname;axes,symm_symm_ops,"Returns the symmetry operations of D2h in the standard orientation as a named list (E,...",symm
+symm_symmetrize_matrix,pyscf.symm.symmetrize_matrix,function,pyscf.symm.symmetrize_matrix,mat;so,symm_symmetrize_matrix,"Transforms a matrix in the AO basis to the symmetry-adapted basis, block by block",symm
+symm_symmetrize_multidim,pyscf.symm.symmetrize_multidim,function,pyscf.symm.symmetrize_multidim,mol;mo;s;check;tol;keep_phase,symm_symmetrize_multidim,Symmetrize orbitals with respect to multidimensional irreps,symm
+symm_symmetrize_orb,pyscf.symm.symmetrize_orb,function,pyscf.symm.symmetrize_orb,mol;mo;orbsym;s;check,symm_symmetrize_orb,Symmetrize the given orbitals,symm
+symm_symmetrize_space,pyscf.symm.symmetrize_space,function,pyscf.symm.symmetrize_space,mol;mo;s;check;tol;clean,symm_symmetrize_space,Symmetrize the given orbital space,symm
+symm_SymmSys,pyscf.symm.SymmSys,constructor,pyscf.symm.SymmSys,atoms;basis,symm_SymmSys,"Creates a SymmSys object, an internal helper of symmetry detection that holds the...",symm
+symm_tot_parity_odd,pyscf.symm.tot_parity_odd,function,pyscf.symm.tot_parity_odd,op;l;m,symm_tot_parity_odd,Tells whether the real spherical harmonic with angular momentum l and component m...,symm
+tddft_dRPA,pyscf.tddft.dRPA,function,pyscf.tddft.dRPA,mf;frozen,tddft_dRPA,"Direct random-phase approximation (dRPA, Casida equation)",tddft
+tddft_dTDA,pyscf.tddft.dTDA,function,pyscf.tddft.dTDA,mf;frozen,tddft_dTDA,Direct Tamm-Dancoff approximation (dTDA),tddft
+tddft_KohnShamDFT,pyscf.tddft.KohnShamDFT,constructor,pyscf.tddft.KohnShamDFT,xc,tddft_KohnShamDFT,Kohn-Sham DFT mixin class,tddft
+tddft_RPA,pyscf.tddft.RPA,constructor,pyscf.tddft.RPA,mf;frozen,tddft_RPA,Random-phase approximation (same as TDDFT or TDHF),tddft
+tddft_TDA,pyscf.tddft.TDA,constructor,pyscf.tddft.TDA,mf;frozen,tddft_TDA,Tamm-Dancoff approximation,tddft
+tddft_TDDFT,pyscf.tddft.TDDFT,constructor,pyscf.tddft.TDDFT,mf;frozen,tddft_TDDFT,Time-dependent DFT or Hartree-Fock (linear response),tddft
+tddft_TD,pyscf.tddft.TD,constructor,pyscf.tddft.TD,mf;frozen,tddft_TDDFT,Time-dependent DFT or Hartree-Fock (linear response),tddft
+tddft_TDGHF,pyscf.tddft.TDGHF,constructor,pyscf.tddft.TDGHF,mf;frozen,tddft_TDGHF,"For most methods, there are three stream functions to pipe computing stream:",tddft
+tddft_TDGKS,pyscf.tddft.TDGKS,constructor,pyscf.tddft.TDGKS,mf;frozen,tddft_TDGKS,"For most methods, there are three stream functions to pipe computing stream:",tddft
+tddft_TDHF,pyscf.tddft.TDHF,constructor,pyscf.tddft.TDHF,mf;frozen,tddft_TDHF,Time-dependent Hartree-Fock,tddft
+tddft_TDRHF,pyscf.tddft.TDRHF,constructor,pyscf.tddft.TDRHF,mf;frozen,tddft_TDRHF,Time-dependent Hartree-Fock,tddft
+tddft_TDRKS,pyscf.tddft.TDRKS,constructor,pyscf.tddft.TDRKS,mf;frozen,tddft_TDRKS,Time-dependent Hartree-Fock,tddft
+tddft_TDUHF,pyscf.tddft.TDUHF,constructor,pyscf.tddft.TDUHF,mf;frozen,tddft_TDUHF,"For most methods, there are three stream functions to pipe computing stream:",tddft
+tddft_TDUKS,pyscf.tddft.TDUKS,constructor,pyscf.tddft.TDUKS,mf;frozen,tddft_TDUKS,"For most methods, there are three stream functions to pipe computing stream:",tddft
+tdscf_dRPA,pyscf.tdscf.dRPA,function,pyscf.tdscf.dRPA,mf;frozen,tdscf_dRPA,"Direct random-phase approximation (dRPA, Casida equation)",tdscf
+tdscf_dTDA,pyscf.tdscf.dTDA,function,pyscf.tdscf.dTDA,mf;frozen,tdscf_dTDA,Direct Tamm-Dancoff approximation (dTDA),tdscf
+tdscf_KohnShamDFT,pyscf.tdscf.KohnShamDFT,constructor,pyscf.tdscf.KohnShamDFT,xc,tdscf_KohnShamDFT,Kohn-Sham DFT mixin class,tdscf
+tdscf_RPA,pyscf.tdscf.RPA,constructor,pyscf.tdscf.RPA,mf;frozen,tdscf_RPA,Random-phase approximation (same as TDDFT or TDHF),tdscf
+tdscf_TDA,pyscf.tdscf.TDA,constructor,pyscf.tdscf.TDA,mf;frozen,tdscf_TDA,Tamm-Dancoff approximation,tdscf
+tdscf_TDDFT,pyscf.tdscf.TDDFT,constructor,pyscf.tdscf.TDDFT,mf;frozen,tdscf_TDDFT,Time-dependent DFT or Hartree-Fock (linear response),tdscf
+tdscf_TD,pyscf.tdscf.TD,constructor,pyscf.tdscf.TD,mf;frozen,tdscf_TDDFT,Time-dependent DFT or Hartree-Fock (linear response),tdscf
+tdscf_TDGHF,pyscf.tdscf.TDGHF,constructor,pyscf.tdscf.TDGHF,mf;frozen,tdscf_TDGHF,"For most methods, there are three stream functions to pipe computing stream:",tdscf
+tdscf_TDGKS,pyscf.tdscf.TDGKS,constructor,pyscf.tdscf.TDGKS,mf;frozen,tdscf_TDGKS,"For most methods, there are three stream functions to pipe computing stream:",tdscf
+tdscf_TDHF,pyscf.tdscf.TDHF,constructor,pyscf.tdscf.TDHF,mf;frozen,tdscf_TDHF,Time-dependent Hartree-Fock,tdscf
+tdscf_TDRHF,pyscf.tdscf.TDRHF,constructor,pyscf.tdscf.TDRHF,mf;frozen,tdscf_TDRHF,Time-dependent Hartree-Fock,tdscf
+tdscf_TDRKS,pyscf.tdscf.TDRKS,constructor,pyscf.tdscf.TDRKS,mf;frozen,tdscf_TDRKS,Time-dependent Hartree-Fock,tdscf
+tdscf_TDUHF,pyscf.tdscf.TDUHF,constructor,pyscf.tdscf.TDUHF,mf;frozen,tdscf_TDUHF,"For most methods, there are three stream functions to pipe computing stream:",tdscf
+tdscf_TDUKS,pyscf.tdscf.TDUKS,constructor,pyscf.tdscf.TDUKS,mf;frozen,tdscf_TDUKS,"For most methods, there are three stream functions to pipe computing stream:",tdscf
+x2c_RHF,pyscf.x2c.RHF,constructor,pyscf.x2c.RHF,mol,x2c_RHF,The full X2C problem (scaler + soc terms) in j-adapted spinor basis,x2c
+x2c_RKS,pyscf.x2c.RKS,constructor,pyscf.x2c.RKS,mol;xc,x2c_RKS,Kramers-restricted X2C relativistic Kohn-Sham object,x2c
+x2c_UHF,pyscf.x2c.UHF,constructor,pyscf.x2c.UHF,mol,x2c_UHF,The full X2C problem (scaler + soc terms) in j-adapted spinor basis,x2c
+x2c_UKS,pyscf.x2c.UKS,constructor,pyscf.x2c.UKS,mol;xc,x2c_UKS,Two-component X2C relativistic Kohn-Sham object,x2c

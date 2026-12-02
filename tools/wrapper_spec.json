@@ -1,0 +1,741 @@
+{
+  "_comment": "Input for tools/generate_wrappers.py. For each file, 'auto' wraps every public PySCF function and class of the module; 'wrappers' are curated entries that override (same 'python' path) or add to the discovered ones. kind 'function': R formals mirror the Python signature (or 'signature_from'); only supplied arguments are passed. kind 'constructor': the constructor arguments are formals, '...' become attributes set on the new object. Files with 'exported': true are also exported as module objects (gto, scf) and their overview topic is the object name; other modules have the overview topic pyscf.<module>. 'prototypes' gives Python expressions (MOL, MF and module names available) used to build example objects for the Methods/Attributes sections.",
+  "prototype_mol": "gto.M(atom='O 0 0 0; H 0 0.757 0.587; H 0 -0.757 0.587', basis='sto-3g', verbose=0)",
+  "int_names": [
+    "l",
+    "n",
+    "kappa",
+    "atm_id",
+    "bas_id0",
+    "bas_id1",
+    "atmshell",
+    "atom_id",
+    "ptr",
+    "nelec_core",
+    "comp",
+    "hermi",
+    "spin",
+    "charge",
+    "verbose",
+    "max_cycle",
+    "cycle",
+    "nroots",
+    "ncas",
+    "nelecas",
+    "ncore",
+    "frozen",
+    "nstates",
+    "root",
+    "nocc",
+    "nmo"
+  ],
+  "prototypes": {
+    "pyscf.mcscf.CASSCF": "mcscf.CASSCF(MF, 4, 4)",
+    "pyscf.mcscf.CASCI": "mcscf.CASCI(MF, 4, 4)",
+    "pyscf.mcpdft.CASSCF": "mcpdft.CASSCF(MF, 'tPBE', 4, 4)",
+    "pyscf.mcpdft.CASCI": "mcpdft.CASCI(MF, 'tPBE', 4, 4)",
+    "pyscf.mrpt.NEVPT": "mrpt.NEVPT(mcscf.CASCI(MF, 4, 4).run())",
+    "pyscf.lo.Boys": "lo.Boys(MOL, MF.mo_coeff[:, :5])",
+    "pyscf.lo.PM": "lo.PM(MOL, MF.mo_coeff[:, :5])",
+    "pyscf.lo.ER": "lo.ER(MOL, MF.mo_coeff[:, :5])",
+    "pyscf.mcscf.UCASSCF": "mcscf.UCASSCF(MF, 4, 4)",
+    "pyscf.mcscf.UCASCI": "mcscf.UCASCI(MF, 4, 4)",
+    "pyscf.mcscf.DFCASSCF": "mcscf.DFCASSCF(MF, 4, 4)",
+    "pyscf.mcscf.DFCASCI": "mcscf.DFCASCI(MF, 4, 4)",
+    "pyscf.mp.ROMP2": "mp.ROMP2(scf.ROHF(MOL).run())"
+  },
+  "class_method_sets": {
+    "pyscf.scf.hf.SCF": "scf_common"
+  },
+  "optional_methods": [
+    "spin_square"
+  ],
+  "method_sets": {
+    "scf_common": [
+      "kernel",
+      "run",
+      "scf",
+      "make_rdm1",
+      "get_hcore",
+      "get_ovlp",
+      "get_jk",
+      "get_j",
+      "get_k",
+      "get_veff",
+      "get_fock",
+      "get_occ",
+      "get_grad",
+      "eig",
+      "energy_elec",
+      "energy_tot",
+      "energy_nuc",
+      "mulliken_pop",
+      "dip_moment",
+      "analyze",
+      "stability",
+      "density_fit",
+      "newton",
+      "nuc_grad_method",
+      "dump_chk"
+    ]
+  },
+  "files": {
+    "gto": {
+      "title": "Molecular structure (pyscf.gto)",
+      "auto": {
+        "module": "pyscf.gto",
+        "skip": [
+          "MoleBase"
+        ]
+      },
+      "wrappers": [
+        {
+          "r_name": "gto_M",
+          "title": "Build a molecule",
+          "python": "pyscf.gto.M",
+          "kind": "function",
+          "signature_from": "pyscf.gto.mole.Mole.build",
+          "drop": [
+            "dump_input",
+            "parse_arg"
+          ],
+          "first": [
+            "atom",
+            "basis"
+          ],
+          "dots": true,
+          "dots_doc": "Further keyword arguments for \\code{Mole.build}, or \\code{Mole} attributes.",
+          "doc_params_from": "pyscf.gto.mole.Mole.build",
+          "prototype": "gto.Mole()",
+          "returns": "A built PySCF \\code{Mole} object (Python class \\code{pyscf.gto.mole.Mole}).",
+          "methods_of": "pyscf.gto.mole.Mole",
+          "methods": [
+            "build",
+            "intor",
+            "intor_symmetric",
+            "ao_labels",
+            "nao_nr",
+            "energy_nuc",
+            "atom_coords",
+            "atom_symbol",
+            "atom_charges",
+            "tot_electrons",
+            "search_ao_label",
+            "aoslice_by_atom",
+            "set_geom_",
+            "copy",
+            "tostring",
+            "eval_gto"
+          ],
+          "properties": {
+            "natm": "Number of atoms.",
+            "nbas": "Number of shells.",
+            "nao": "Number of atomic orbitals (spherical or Cartesian, following cart).",
+            "nelec": "Numbers of alpha and beta electrons (a list of two integers).",
+            "nelectron": "Total number of electrons.",
+            "nao_cart": "Number of Cartesian atomic orbitals."
+          },
+          "examples": [
+            "mol <- gto_M(atom = \"O 0 0 0; H 0 0.757 0.587; H 0 -0.757 0.587\",",
+            "             basis = \"6-31g*\", verbose = 0)",
+            "mol",
+            "mol$nao",
+            "S <- mol$intor(\"int1e_ovlp\")",
+            "dim(S)"
+          ]
+        },
+        {
+          "r_name": "pyscf_M",
+          "title": "Build a molecule or, with lattice vectors a, a periodic cell",
+          "python": "pyscf.M",
+          "kind": "function",
+          "signature_from": "pyscf.gto.mole.Mole.build",
+          "drop": [
+            "dump_input",
+            "parse_arg"
+          ],
+          "first": [
+            "atom",
+            "basis"
+          ],
+          "dots": true,
+          "dots_doc": "Further keyword arguments: \\code{Mole.build} arguments or \\code{Mole} attributes; for a periodic cell the lattice vectors \\code{a} and other \\code{pyscf.pbc.gto.Cell} attributes (e.g. \\code{pseudo}, \\code{mesh}, \\code{ke_cutoff}).",
+          "doc_params_from": "pyscf.gto.mole.Mole.build",
+          "prototype": "gto.Mole()",
+          "returns": "A built PySCF \\code{Mole} object, or a \\code{pyscf.pbc.gto.cell.Cell} object if lattice vectors \\code{a} are given. Python \\code{pyscf.M} calls \\code{pyscf.gto.M} or \\code{pyscf.pbc.gto.M}; see \\code{\\link{gto_M}} for the methods of \\code{Mole}.",
+          "examples": [
+            "mol <- pyscf_M(atom = \"O 0 0 0; H 0 0 0.97\", basis = \"6-31g\", spin = 1, verbose = 0)",
+            "class(mol)[1]",
+            "cell <- pyscf_M(atom = \"He 0 0 0\", basis = \"sto-3g\", a = diag(3) * 4, verbose = 0)",
+            "class(cell)[1]"
+          ]
+        },
+        {
+          "r_name": "gto_Mole",
+          "title": "Create a Mole object (not yet built)",
+          "python": "pyscf.gto.Mole",
+          "kind": "constructor",
+          "required": [],
+          "prototype": "gto.Mole()",
+          "returns": "An unbuilt PySCF \\code{Mole} object; call \\code{$build()} before use.",
+          "methods_of": "pyscf.gto.mole.Mole",
+          "methods": [
+            "build"
+          ],
+          "examples": [
+            "mol <- gto_Mole(atom = \"H 0 0 0; H 0 0 0.74\", basis = \"sto-3g\", verbose = 0)",
+            "mol$build()",
+            "mol$nelectron"
+          ]
+        },
+        {
+          "r_name": "gto_format_atom",
+          "python": "pyscf.gto.format_atom",
+          "kind": "function",
+          "examples": [
+            "gto_format_atom(\"O 0 0 0; H 0 0.757 0.587; H 0 -0.757 0.587\", unit = \"angstrom\")"
+          ]
+        },
+        {
+          "r_name": "gto_format_basis",
+          "python": "pyscf.gto.format_basis",
+          "kind": "function",
+          "examples": [
+            "b <- gto_format_basis(list(H = \"sto-3g\"))",
+            "str(b$H)"
+          ]
+        },
+        {
+          "r_name": "gto_basis_load",
+          "python": "pyscf.gto.basis.load",
+          "kind": "function",
+          "examples": [
+            "str(gto_basis_load(\"sto-3g\", \"O\"))"
+          ]
+        },
+        {
+          "r_name": "gto_conc_mol",
+          "python": "pyscf.gto.conc_mol",
+          "kind": "function",
+          "examples": [
+            "h2 <- gto_M(atom = \"H 0 0 0; H 0 0 0.74\", verbose = 0)",
+            "he <- gto_M(atom = \"He 0 0 5\", verbose = 0)",
+            "gto_conc_mol(h2, he)$natm"
+          ]
+        },
+        {
+          "r_name": "gto_inter_distance",
+          "python": "pyscf.gto.inter_distance",
+          "kind": "function",
+          "examples": [
+            "mol <- gto_M(atom = \"H 0 0 0; H 0 0 0.74\", verbose = 0)",
+            "gto_inter_distance(mol)  # bohr"
+          ]
+        }
+      ],
+      "overview": {
+        "title": "The PySCF module gto: molecular structure, basis sets and integrals",
+        "intro": "Molecules (\\code{Mole} objects), basis sets, effective core potentials, atomic-orbital bookkeeping and integrals.",
+        "main": [
+          "gto_M",
+          "gto_Mole"
+        ],
+        "titles": {
+          "gto_cart2zmat": "Convert Cartesian coordinates to a Z-matrix",
+          "gto_charge": "Nuclear charge of an element",
+          "gto_core_configuration": "Core shells per angular momentum for a given number of core electrons",
+          "gto_eval_gto": "Evaluate atomic orbitals on grid points",
+          "gto_from_zmatrix": "Convert a Z-matrix to Cartesian coordinates",
+          "gto_inertia_moment": "Moment of inertia tensor",
+          "gto_is_ghost_atom": "Whether an atom symbol denotes a ghost atom",
+          "gto_search_ao_r": "Index of a spinor AO from atom, l, j, m and shell"
+        },
+        "examples": [
+          "# the Python module, original names",
+          "mol <- gto$M(atom = \"O 0 0 0; H 0 0.757 0.587; H 0 -0.757 0.587\",",
+          "             basis = \"cc-pvdz\", verbose = 0L)",
+          "# the generated wrapper (same object, R help page, int conversion)",
+          "mol2 <- gto_M(atom = \"O 0 0 0; H 0 0.757 0.587; H 0 -0.757 0.587\",",
+          "              basis = \"cc-pvdz\", verbose = 0)",
+          "gto_same_mol(mol, mol2)",
+          "head(gto_ao_labels(mol))",
+          "gto$ANG_OF   # a module constant"
+        ],
+        "sections": [
+          {
+            "title": "Building, copying and serializing molecules",
+            "match": [
+              "^(M|Mole|copy|conc_mol|fromfile|fromstring|tofile|tostring|dumps|loads|pack|unpack|zmat|zmat2cart|from_zmatrix|cart2zmat|chiral_mol|same_mol|is_same_mol)$"
+            ]
+          },
+          {
+            "title": "Atoms, geometry and nuclear properties",
+            "match": [
+              "^(format_atom|atom_types|inter_distance|inertia_moment|atom_mass_list|charge|is_ghost_atom|is_au|energy_nuc|classical_coulomb_energy|tot_electrons)$"
+            ]
+          },
+          {
+            "title": "Basis sets, ECPs and nuclear models",
+            "match": [
+              "^(format_basis|format_ecp|format_pseudo|load|load_ecp|parse|parse_ecp|basis_load)$",
+              "contract",
+              "^expand_etb",
+              "^etbs$",
+              "ecp",
+              "pseudo",
+              "^(gto_norm|gaussian_int|same_basis_set|extract_pgto_params|most_diffuse_pgto|to_uncontracted_cartesian_basis)$",
+              "_nuc_mod$",
+              "^fakemol_",
+              "^make_.*env$",
+              "^conc_env$",
+              "^core_configuration$"
+            ]
+          },
+          {
+            "title": "Atomic orbitals: labels, counts and offsets",
+            "match": [
+              "labels$",
+              "^nao_",
+              "^npgto_nr$",
+              "^ao_loc_",
+              "^aoslice_by_atom$",
+              "^offset_",
+              "^search_",
+              "^len_",
+              "^time_reversal_map$",
+              "^condense_to_shell$",
+              "^get_overlap_cond$"
+            ]
+          },
+          {
+            "title": "Integrals and orbital values on grids",
+            "match": [
+              "^(intor_cross|getints|getints_by_shell|eval_gto)$"
+            ]
+          },
+          {
+            "title": "Angular-momentum transformations",
+            "match": [
+              "^cart2(sph|j_|spinor_)",
+              "^sph2spinor_",
+              "^ao_rotation_matrix$"
+            ]
+          }
+        ]
+      },
+      "exported": true
+    },
+    "scf": {
+      "title": "Self-consistent field methods (pyscf.scf)",
+      "auto": {
+        "module": "pyscf.scf",
+        "skip": []
+      },
+      "wrappers": [
+        {
+          "r_name": "scf_HF",
+          "title": "Hartree-Fock: RHF or UHF chosen from the spin",
+          "python": "pyscf.scf.HF",
+          "kind": "constructor",
+          "required": [
+            "mol"
+          ],
+          "prototype": "scf.HF(MOL)",
+          "returns": "An SCF object: RHF for closed-shell molecules (\\code{mol$spin == 0}), otherwise UHF.",
+          "methods_of": "pyscf.scf.hf.RHF",
+          "methods": "@scf_common",
+          "examples": [
+            "mol <- gto_M(atom = \"O 0 0 0; H 0 0 0.97\", spin = 1, verbose = 0)",
+            "class(scf_HF(mol))[1]"
+          ]
+        },
+        {
+          "r_name": "scf_RHF",
+          "title": "Restricted Hartree-Fock",
+          "python": "pyscf.scf.RHF",
+          "kind": "constructor",
+          "required": [
+            "mol"
+          ],
+          "prototype": "scf.RHF(MOL)",
+          "returns": "A restricted Hartree-Fock object (Python class \\code{pyscf.scf.hf.RHF}; \\code{pyscf.scf.rohf.ROHF} if \\code{mol$spin != 0}).",
+          "methods_of": "pyscf.scf.hf.RHF",
+          "methods": "@scf_common",
+          "examples": [
+            "mol <- gto_M(atom = \"O 0 0 0; H 0 0.757 0.587; H 0 -0.757 0.587\",",
+            "             basis = \"6-31g*\", verbose = 0)",
+            "mf <- scf_RHF(mol, conv_tol = 1e-10)",
+            "mf$kernel()",
+            "mf",
+            "mf$mo_energy[1:6]"
+          ]
+        },
+        {
+          "r_name": "scf_UHF",
+          "title": "Unrestricted Hartree-Fock",
+          "python": "pyscf.scf.UHF",
+          "kind": "constructor",
+          "required": [
+            "mol"
+          ],
+          "prototype": "scf.UHF(MOL)",
+          "returns": "An unrestricted Hartree-Fock object (Python class \\code{pyscf.scf.uhf.UHF}).",
+          "methods_of": "pyscf.scf.uhf.UHF",
+          "methods": "@scf_common+spin_square",
+          "examples": [
+            "mol <- gto_M(atom = \"O 0 0 0; H 0 0 0.97\", basis = \"6-31g\", spin = 1, verbose = 0)",
+            "mf <- scf_UHF(mol)",
+            "mf$kernel()",
+            "mf$spin_square()"
+          ]
+        },
+        {
+          "r_name": "scf_ROHF",
+          "title": "Restricted open-shell Hartree-Fock",
+          "python": "pyscf.scf.ROHF",
+          "kind": "constructor",
+          "required": [
+            "mol"
+          ],
+          "prototype": "scf.ROHF(MOL)",
+          "returns": "A restricted open-shell Hartree-Fock object (Python class \\code{pyscf.scf.rohf.ROHF}).",
+          "methods_of": "pyscf.scf.rohf.ROHF",
+          "methods": "@scf_common",
+          "examples": [
+            "mol <- gto_M(atom = \"O 0 0 0; H 0 0 0.97\", basis = \"6-31g\", spin = 1, verbose = 0)",
+            "scf_ROHF(mol)$kernel()"
+          ]
+        },
+        {
+          "r_name": "scf_GHF",
+          "title": "Generalized Hartree-Fock",
+          "python": "pyscf.scf.GHF",
+          "kind": "constructor",
+          "required": [
+            "mol"
+          ],
+          "prototype": "scf.GHF(MOL)",
+          "returns": "A generalized Hartree-Fock object (Python class \\code{pyscf.scf.ghf.GHF}).",
+          "methods_of": "pyscf.scf.ghf.GHF",
+          "methods": "@scf_common+spin_square",
+          "examples": [
+            "mol <- gto_M(atom = \"O 0 0 0; H 0 0 0.97\", basis = \"6-31g\", spin = 1, verbose = 0)",
+            "scf_GHF(mol)$kernel()"
+          ]
+        }
+      ],
+      "overview": {
+        "title": "The PySCF module scf: Hartree-Fock and other self-consistent field methods",
+        "intro": "Hartree-Fock (restricted, unrestricted, restricted open-shell, generalized, relativistic) and the Kohn-Sham shortcuts, plus solvers, convergence aids and conversions for SCF objects.",
+        "main": [
+          "scf_RHF",
+          "scf_UHF"
+        ],
+        "titles": {
+          "scf_density_fit": "Density-fitting (resolution of the identity) approximation for an SCF object",
+          "scf_DHF": "Dirac-Hartree-Fock (four-component relativistic Hartree-Fock)",
+          "scf_DKS": "Dirac-Kohn-Sham (four-component relativistic DFT)",
+          "scf_follow_state_": "Follow an electronic state by maximum overlap with given orbitals",
+          "scf_GKS": "Generalized Kohn-Sham",
+          "scf_KS": "Kohn-Sham: RKS or UKS chosen from the spin",
+          "scf_RKS": "Restricted Kohn-Sham",
+          "scf_ROKS": "Restricted open-shell Kohn-Sham",
+          "scf_UKS": "Unrestricted Kohn-Sham",
+          "scf_newton": "Second-order (Newton) SCF solver",
+          "scf_remove_linear_dep_": "Remove linear dependencies of the basis in an SCF object",
+          "scf_smearing": "Fractional occupations by Fermi or Gaussian smearing",
+          "scf_smearing_": "Fractional occupations by smearing, modifying the SCF object in place"
+        },
+        "examples": [
+          "mol <- gto_M(atom = \"O 0 0 0; H 0 0.757 0.587; H 0 -0.757 0.587\",",
+          "             basis = \"6-31g\", verbose = 0)",
+          "# Python: scf.RHF(mol).run().e_tot",
+          "scf$RHF(mol)$run()$e_tot",
+          "# wrapper with attributes, then a modifier from scf.addons",
+          "mf <- scf_density_fit(scf_RHF(mol, conv_tol = 1e-10))",
+          "mf$kernel()"
+        ],
+        "sections": [
+          {
+            "title": "SCF methods",
+            "match": [
+              "^(HF|RHF|UHF|ROHF|GHF|DHF|X2C|X2C_HF|KS|RKS|UKS|ROKS|GKS|DKS)$"
+            ]
+          },
+          {
+            "title": "Solvers, approximations and relativistic corrections",
+            "match": [
+              "^(density_fit|newton|fast_newton|sfx2c|sfx2c1e|smearing|smearing_)$"
+            ]
+          },
+          {
+            "title": "Convergence aids and occupation control",
+            "match": [
+              "^remove_linear_dep",
+              "^dynamic_",
+              "occ_?$",
+              "^follow_state",
+              "^float_occ"
+            ]
+          },
+          {
+            "title": "DIIS extrapolation",
+            "match": [
+              "DIIS$"
+            ]
+          },
+          {
+            "title": "Conversion and projection between SCF objects and bases",
+            "match": [
+              "^convert_to_",
+              "^project_"
+            ]
+          },
+          {
+            "title": "Initial guesses, orthogonalization and analysis",
+            "match": [
+              "^(get_init_guess|canonical_orth_|partial_cholesky_orth_|pivoted_cholesky|spin_square|get_ghf_orbspin)$"
+            ]
+          }
+        ]
+      },
+      "exported": true
+    },
+    "adc": {
+      "title": "Algebraic diagrammatic construction (ADC) for ionization and excited states",
+      "auto": {
+        "module": "pyscf.adc",
+        "skip": []
+      }
+    },
+    "agf2": {
+      "title": "Auxiliary second-order Green's function perturbation theory (AGF2)",
+      "auto": {
+        "module": "pyscf.agf2",
+        "skip": []
+      }
+    },
+    "ao2mo": {
+      "title": "Integral transformation from atomic to molecular orbitals",
+      "auto": {
+        "module": "pyscf.ao2mo",
+        "skip": []
+      }
+    },
+    "cc": {
+      "title": "Coupled-cluster methods",
+      "auto": {
+        "module": "pyscf.cc",
+        "skip": []
+      },
+      "titles": {
+        "cc_UCCSD": "Unrestricted CCSD",
+        "cc_GCCSD": "Generalized (spin-orbital) CCSD",
+        "cc_BCCD": "Brueckner coupled-cluster doubles (BCCD)"
+      }
+    },
+    "ci": {
+      "title": "Configuration interaction (CISD)",
+      "auto": {
+        "module": "pyscf.ci",
+        "skip": []
+      },
+      "titles": {
+        "ci_RCISD": "Restricted CISD",
+        "ci_UCISD": "Unrestricted CISD",
+        "ci_GCISD": "Generalized (spin-orbital) CISD"
+      }
+    },
+    "df": {
+      "title": "Density fitting",
+      "auto": {
+        "module": "pyscf.df",
+        "skip": []
+      }
+    },
+    "dft": {
+      "title": "Density functional theory (Kohn-Sham)",
+      "auto": {
+        "module": "pyscf.dft",
+        "skip": []
+      }
+    },
+    "eph": {
+      "title": "Electron-phonon matrix elements",
+      "auto": {
+        "module": "pyscf.eph",
+        "skip": []
+      }
+    },
+    "fci": {
+      "title": "Full configuration interaction solvers",
+      "auto": {
+        "module": "pyscf.fci",
+        "skip": []
+      }
+    },
+    "geomopt": {
+      "title": "Geometry optimization",
+      "auto": {
+        "module": "pyscf.geomopt",
+        "skip": []
+      },
+      "titles": {
+        "geomopt_optimize": "Optimize the geometry with geomeTRIC (or PyBerny if geomeTRIC is missing)"
+      }
+    },
+    "grad": {
+      "title": "Analytical nuclear gradients",
+      "auto": {
+        "module": "pyscf.grad",
+        "skip": []
+      }
+    },
+    "gw": {
+      "title": "GW approximation",
+      "auto": {
+        "module": "pyscf.gw",
+        "skip": []
+      },
+      "titles": {
+        "gw_GW": "GW approximation (frequency integration 'ac', 'cd' or 'exact')"
+      }
+    },
+    "hessian": {
+      "title": "Analytical nuclear Hessians",
+      "auto": {
+        "module": "pyscf.hessian",
+        "skip": []
+      },
+      "titles": {
+        "hessian_hess_nuc": "Nuclear-repulsion contribution to the Hessian"
+      }
+    },
+    "lo": {
+      "title": "Orbital localization and local orbitals",
+      "auto": {
+        "module": "pyscf.lo",
+        "skip": []
+      }
+    },
+    "mcpdft": {
+      "title": "Multiconfiguration pair-density functional theory (MC-PDFT)",
+      "auto": {
+        "module": "pyscf.mcpdft",
+        "skip": []
+      }
+    },
+    "mcscf": {
+      "title": "Multiconfigurational SCF (CASCI and CASSCF)",
+      "auto": {
+        "module": "pyscf.mcscf",
+        "skip": []
+      },
+      "titles": {
+        "mcscf_CASSCF": "Complete active space SCF (CASSCF)",
+        "mcscf_CASCI": "Complete active space configuration interaction (CASCI)",
+        "mcscf_UCASSCF": "Unrestricted CASSCF",
+        "mcscf_UCASCI": "Unrestricted CASCI",
+        "mcscf_DFCASSCF": "Density-fitted CASSCF",
+        "mcscf_DFCASCI": "Density-fitted CASCI",
+        "mcscf_newton": "Second-order (Newton) solver for a CASSCF object",
+        "mcscf_density_fit": "Density fitting for a CASCI or CASSCF object"
+      }
+    },
+    "md": {
+      "title": "Molecular dynamics",
+      "auto": {
+        "module": "pyscf.md",
+        "skip": []
+      }
+    },
+    "mp": {
+      "title": "Moller-Plesset perturbation theory",
+      "auto": {
+        "module": "pyscf.mp",
+        "skip": []
+      },
+      "titles": {
+        "mp_MP2": "Second-order Moller-Plesset perturbation theory (MP2)",
+        "mp_RMP2": "Restricted MP2",
+        "mp_UMP2": "Unrestricted MP2",
+        "mp_GMP2": "Generalized (spin-orbital) MP2"
+      }
+    },
+    "mrpt": {
+      "title": "Multireference perturbation theory (NEVPT2)",
+      "auto": {
+        "module": "pyscf.mrpt",
+        "skip": []
+      }
+    },
+    "pbc": {
+      "title": "Periodic boundary conditions (top level only)",
+      "auto": {
+        "module": "pyscf.pbc",
+        "skip": []
+      }
+    },
+    "qmmm": {
+      "title": "QM/MM with point charges",
+      "auto": {
+        "module": "pyscf.qmmm",
+        "skip": []
+      }
+    },
+    "sgx": {
+      "title": "Seminumerical exchange (SGX)",
+      "auto": {
+        "module": "pyscf.sgx",
+        "skip": []
+      }
+    },
+    "solvent": {
+      "title": "Implicit solvent models",
+      "auto": {
+        "module": "pyscf.solvent",
+        "skip": []
+      }
+    },
+    "symm": {
+      "title": "Point-group symmetry",
+      "auto": {
+        "module": "pyscf.symm",
+        "skip": []
+      }
+    },
+    "tddft": {
+      "title": "Time-dependent DFT and Hartree-Fock (excited states)",
+      "auto": {
+        "module": "pyscf.tddft",
+        "skip": []
+      },
+      "titles": {
+        "tddft_TDDFT": "Time-dependent DFT or Hartree-Fock (linear response)",
+        "tddft_RPA": "Random-phase approximation (same as TDDFT or TDHF)",
+        "tddft_dTDA": "Direct Tamm-Dancoff approximation (dTDA)",
+        "tddft_dRPA": "Direct random-phase approximation (dRPA, Casida equation)"
+      }
+    },
+    "tdscf": {
+      "title": "Time-dependent SCF (TDHF and TDDFT)",
+      "auto": {
+        "module": "pyscf.tdscf",
+        "skip": []
+      },
+      "titles": {
+        "tdscf_TDDFT": "Time-dependent DFT or Hartree-Fock (linear response)",
+        "tdscf_RPA": "Random-phase approximation (same as TDDFT or TDHF)",
+        "tdscf_dTDA": "Direct Tamm-Dancoff approximation (dTDA)",
+        "tdscf_dRPA": "Direct random-phase approximation (dRPA, Casida equation)"
+      }
+    },
+    "x2c": {
+      "title": "Exact two-component (X2C) relativistic methods",
+      "auto": {
+        "module": "pyscf.x2c",
+        "skip": []
+      }
+    }
+  }
+}

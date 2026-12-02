@@ -1,0 +1,15 @@
+^tools$
+^README\.md$
+^check$
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.tmp$
+^notes\.md$
+^tests/testthat/_problems$
+^pyscf_upstream_issues\.md$
+^LICENSE\.md$
+^\.github$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^\.gitignore$

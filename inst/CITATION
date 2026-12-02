@@ -1,0 +1,67 @@
+# Citation information for RPySCF. The PySCF reference is the latest paper
+# listed at https://pyscf.org/about.html (how to cite); DOI and author list
+# were checked against the publisher record (Crossref).
+
+bibentry(
+  bibtype = "Manual",
+  header = "To cite the R package RPySCF in publications use:",
+  title = "{RPySCF}: R Interface to the {PySCF} Quantum Chemistry Package",
+  author = person("Aki", "Havulinna"),
+  year = sub("-.*", "", meta$Date),
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/akihav-utu/RPySCF"
+)
+
+bibentry(
+  bibtype = "Article",
+  header = "RPySCF is an interface to PySCF. Please also cite PySCF (see https://pyscf.org/about.html):",
+  title = "The {P}ython simulations of chemistry framework: 10 years of an open-source quantum chemistry project",
+  author = c(
+      person("Q.", "Sun"), person("M. R.", "Hermes"), person("X.", "Wu"),
+      person("H.", "Zhai"), person("X.", "Zhang"), person("A. M.", "Ahmed"),
+      person("J. J.", "Aucar"), person("O. J.", "Backhouse"),
+      person("S.", "Banerjee"), person("P.", "Bao"), person("N. A.", "Bogdanov"),
+      person("K.", "Bystrom"), person("F.", "Chapoton"), person("N.-Y.", "Chen"),
+      person("I. Yu.", "Chernyshov"), person("H. S.", "Clifford"),
+      person("S.", "Cohen-Janes"), person("Z.-H.", "Cui"),
+      person("Y. D.", "Damour"), person("N.", "Dattani"),
+      person("L. B.", "Dittmer"), person("S.", "Ehlert"),
+      person("J. J.", "Eriksen"), person("F. A.", "Evangelista"),
+      person("S. A.", "Ewing"), person("A.", "Farahvash"), person("K.", "Focke"),
+      person("Y.", "Gao"), person("K. E.", "Gasperich"),
+      person("N.", "Gillispie"), person("J.", "Greiner"),
+      person("M. R.", "Hennefarth"), person("J.", "Hermann"),
+      person("C.", "Hillenbrand"), person("J.", "Huhtasalo"),
+      person("B.", "Ibrahim"), person("B.", "Jangid"),
+      person("A. N.", "Javaremi"), person("A. J.", "Jenkins"),
+      person("Y.", "Jin"), person("D. S.", "King"), person("D. P.", "Kooi"),
+      person("J. S.", "Kurian"), person("H. R.", "Larsson"),
+      person("B. T. G.", "Lau"), person("S.", "Lee"), person("S.", "Lehtola"),
+      person("C.", "Li"), person("H.", "Li"), person("J.", "Li"),
+      person("R.", "Li"), person("S.", "Li"), person("A. O.", "Lykhin"),
+      person("A.", "Mahajan"), person("N.", "Mauger"),
+      person("P.", "del Mazo-Sevillano"), person("J.", "Moussa"),
+      person("K.", "Nakano"), person("V. A.", "Neufeld"), person("L.", "Peng"),
+      person("H. Q.", "Pham"), person("P.", "Pinski"), person("P.", "Pokhilko"),
+      person("Z.", "Pu"), person("Y.", "Qian"), person("S. J.", "Quiton"),
+      person("W. T.", "Schulze"), person("T. R.", "Scott"), person("A.", "Seal"),
+      person("J. D.", "Serna"), person("J. E. T.", "Smith"),
+      person("K. E.", "Smyser"), person("T.", "Stahl"), person("C.", "Sun"),
+      person("K. J.", "Sung"), person("E.", "Trushin"), person("S.", "Upadhyay"),
+      person("E. A.", "Vo"), person("T.", "Vogels"), person("S.", "Wang"),
+      person("T.", "Wang"), person("X.", "Wang"), person("X.", "Wang"),
+      person("Y.", "Wang"), person("M.", "Williamson"), person("J.", "Yang"),
+      person("H.-Z.", "Ye"), person("C.-N.", "Yeh"), person("H.", "Yu"),
+      person("J.", "Yu"), person("V. W.-z.", "Yu"), person("C.", "Zhang"),
+      person("D.", "Zhang"), person("Y.", "Zhang"), person("Z.", "Zhao"),
+      person("Z.", "Zhou"), person("A. J.", "Zhu"), person("T.", "Zhu"),
+      person("T. C.", "Berkelbach"), person("L.", "Gagliardi"),
+      person("S.", "Sharma"), person("A. Yu.", "Sokolov"),
+      person("G. K.-L.", "Chan")),
+  journal = "The Journal of Chemical Physics",
+  volume = "165",
+  number = "10",
+  pages = "102502",
+  year = "2026",
+  doi = "10.1063/5.0337441"
+)
