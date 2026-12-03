@@ -1,6 +1,6 @@
 # RPySCF 0.1.0
 
-![RPySCF 0.1.0: benzene electron density, HOMO and LUMO computed with RPySCF (RHF/6-31G)](man/figures/news-banner.png)
+![RPySCF 0.1.0: benzene electron density, HOMO and LUMO computed with RPySCF (RHF/6-31G)](https://raw.githubusercontent.com/akihav-utu/RPySCF/v0.1.0/man/figures/news-banner.png)
 
 First public release.
 
