@@ -63,7 +63,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Translating PySCF Python code into R</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/akihav-utu/RPySCF/blob/v0.1.0/vignettes/translating-pyscf.Rmd" class="external-link"><code>vignettes/translating-pyscf.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/akihav-utu/RPySCF/blob/main/vignettes/translating-pyscf.Rmd" class="external-link"><code>vignettes/translating-pyscf.Rmd</code></a></small>
       <div class="d-none name"><code>translating-pyscf.Rmd</code></div>
     </div>
 
@@ -92,7 +92,7 @@ themselves, so the whole API is available under its original names:</p>
 <span>             basis <span class="op">=</span> <span class="st">"cc-pvdz"</span>, verbose <span class="op">=</span> <span class="fl">0L</span><span class="op">)</span></span>
 <span><span class="va">e_r</span> <span class="op">&lt;-</span> <span class="va">scf</span><span class="op">$</span><span class="fu">RHF</span><span class="op">(</span><span class="va">mol</span><span class="op">)</span><span class="op">$</span><span class="fu">kernel</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">e_r</span> <span class="op">-</span> <span class="fu">reticulate</span><span class="fu">::</span><span class="va"><a href="https://rstudio.github.io/reticulate/reference/py.html" class="external-link">py</a></span><span class="op">$</span><span class="va">e_py</span></span>
-<span><span class="co">#&gt; [1] -4.263256e-14</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] -7.105427e-14</span></span></code></pre></div>
 <p>Each public function and class of <code>pyscf.gto</code>,
 <code>pyscf.scf</code> and the other wrapped PySCF modules
 (<code><a href="../reference/pyscf_wrapped_modules.html">?pyscf_wrapped_modules</a></code>) also has a generated
@@ -294,7 +294,7 @@ whole numbers for you wherever PySCF expects an <code>int</code>:</p>
 <code class="sourceCode R"><span><span class="va">e1</span> <span class="op">&lt;-</span> <span class="va">scf</span><span class="op">$</span><span class="fu">UHF</span><span class="op">(</span><span class="va">gto</span><span class="op">$</span><span class="fu">M</span><span class="op">(</span>atom <span class="op">=</span> <span class="va">oh</span>, spin <span class="op">=</span> <span class="fl">1L</span>, verbose <span class="op">=</span> <span class="fl">0L</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="fu">kernel</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">e2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scf_UHF.html">scf_UHF</a></span><span class="op">(</span><span class="fu"><a href="../reference/gto_M.html">gto_M</a></span><span class="op">(</span>atom <span class="op">=</span> <span class="va">oh</span>, spin <span class="op">=</span> <span class="fl">1</span>, verbose <span class="op">=</span> <span class="fl">0</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="fu">kernel</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">e1</span> <span class="op">-</span> <span class="va">e2</span></span>
-<span><span class="co">#&gt; [1] -2.842171e-14</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0</span></span></code></pre></div>
 <p><strong>Methods and attributes of PySCF objects are converted as
 well</strong> (see <code><a href="../reference/pyscf_conversion.html">?pyscf_conversion</a></code>). That covers
 <code>Mole</code>, all SCF objects and most other PySCF solvers. A
@@ -343,7 +343,7 @@ lists.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">C</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 13 13</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">C</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="va">S</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="va">C</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">C</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>   <span class="co"># orthonormal MOs</span></span>
-<span><span class="co">#&gt; [1] 4.440892e-15</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 5.708963e-15</span></span></code></pre></div>
 <p>The same check in Python, run on the same data:</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="im">import</span> numpy</span>
 <span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>mf <span class="op">=</span> scf.RHF(gto.M(atom<span class="op">=</span><span class="st">'O 0 0 0; H 0 0.757 0.587; H 0 -0.757 0.587'</span>,</span>
@@ -545,7 +545,7 @@ with <code>output</code>:</p>
 itself ends with the converged energy:</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/readLines.html" class="external-link">readLines</a></span><span class="op">(</span><span class="va">log</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Extra cycle  E= -1.11675930739643  delta_E=    0  |g|= 4.44e-16  |ddm|=    0"</span></span>
+<span><span class="co">#&gt; [1] "Extra cycle  E= -1.11675930739643  delta_E=    0  |g|= 4.41e-16  |ddm|=    0"</span></span>
 <span><span class="co">#&gt; [2] "converged SCF energy = -1.11675930739643"</span></span></code></pre></div>
 <p><strong>Scratch and checkpoint files.</strong> Each SCF object writes
 a checkpoint file to PySCF’s scratch directory,
@@ -604,7 +604,7 @@ e.g. <code><a href="../reference/pyscf.dft.html">?pyscf.dft</a></code> or <code
 <span><span class="va">mf</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scf_RHF.html">scf_RHF</a></span><span class="op">(</span><span class="va">mol</span><span class="op">)</span><span class="op">$</span><span class="fu">run</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">e_cc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cc_CCSD.html">cc_CCSD</a></span><span class="op">(</span><span class="va">mf</span><span class="op">)</span><span class="op">$</span><span class="fu">kernel</span><span class="op">(</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">e_ks</span> <span class="op">-</span> <span class="fu">reticulate</span><span class="fu">::</span><span class="va"><a href="https://rstudio.github.io/reticulate/reference/py.html" class="external-link">py</a></span><span class="op">$</span><span class="va">e_ks_py</span>, <span class="va">e_cc</span> <span class="op">-</span> <span class="fu">reticulate</span><span class="fu">::</span><span class="va"><a href="https://rstudio.github.io/reticulate/reference/py.html" class="external-link">py</a></span><span class="op">$</span><span class="va">e_cc_py</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -9.947598e-14 -2.220446e-16</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.000000e+00 4.440892e-16</span></span></code></pre></div>
 <p>Anything not wrapped is loaded with <code><a href="../reference/pyscf_import.html">pyscf_import()</a></code>. That
 covers submodules such as <code>pyscf.scf.hf</code> and modules such as
 <code>pyscf.lib</code> that are not wrapped. <code><a href="../reference/pyscf_import.html">pyscf_import()</a></code>
@@ -632,7 +632,7 @@ the dipole moment:</p>
 <span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a>mf <span class="op">=</span> scf.RHF(mol)</span>
 <span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a>mf.conv_tol <span class="op">=</span> <span class="fl">1e-10</span></span>
 <span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a>mf.kernel()</span>
-<span id="cb26-7"><a href="#cb26-7" tabindex="-1"></a><span class="co">#&gt; np.float64(-76.02676567311991)</span></span>
+<span id="cb26-7"><a href="#cb26-7" tabindex="-1"></a><span class="co">#&gt; np.float64(-76.02676567312)</span></span>
 <span id="cb26-8"><a href="#cb26-8" tabindex="-1"></a>homo <span class="op">=</span> mf.mo_energy[mf.mo_occ <span class="op">&gt;</span> <span class="dv">0</span>][<span class="op">-</span><span class="dv">1</span>]</span>
 <span id="cb26-9"><a href="#cb26-9" tabindex="-1"></a>pop, charges <span class="op">=</span> mf.mulliken_pop(verbose<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb26-10"><a href="#cb26-10" tabindex="-1"></a>dip <span class="op">=</span> mf.dip_moment(verbose<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div>
@@ -662,8 +662,8 @@ the dipole moment:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>homo <span class="op">=</span> <span class="va">homo</span> <span class="op">-</span> <span class="va">py</span><span class="op">$</span><span class="va">homo</span>,</span>
 <span>  charges <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">charges</span> <span class="op">-</span> <span class="va">py</span><span class="op">$</span><span class="va">charges</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  dipole <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">dip</span> <span class="op">-</span> <span class="va">py</span><span class="op">$</span><span class="va">dip</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;         homo      charges       dipole </span></span>
-<span><span class="co">#&gt; 4.707346e-14 2.220446e-13 1.815437e-12</span></span></code></pre></div>
+<span><span class="co">#&gt;          homo       charges        dipole </span></span>
+<span><span class="co">#&gt; -2.131628e-14  3.552714e-15  1.638689e-13</span></span></code></pre></div>
 <p>The results are ordinary R values. For example, the charges can be
 labelled with the atom symbols in one line, because
 <code>mol$atom_symbol</code> is an R function that converts its argument
@@ -676,7 +676,7 @@ to an <code>int</code>:</p>
 <span><span class="va">homo</span></span>
 <span><span class="co">#&gt; [1] -0.4931326</span></span>
 <span><span class="va">dip</span>       <span class="co"># Debye</span></span>
-<span><span class="co">#&gt; [1] 9.255369e-17 5.926001e-15 2.058445e+00</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] -9.022010e-16  1.608486e-14  2.058445e+00</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="citing">Citing<a class="anchor" aria-label="anchor" href="#citing"></a>

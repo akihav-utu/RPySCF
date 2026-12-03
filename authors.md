@@ -10,7 +10,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/akihav-utu/RPySCF/blob/v0.1.0/inst/CITATION)
+[`inst/CITATION`](https://github.com/akihav-utu/RPySCF/blob/main/inst/CITATION)
 
 Havulinna A (2026). *RPySCF: R Interface to the PySCF Quantum Chemistry
 Package*. R package version 0.1.0,
