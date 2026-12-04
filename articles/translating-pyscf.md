@@ -32,7 +32,7 @@ mol <- gto$M(atom = "O 0 0 0; H 0 0.757 0.587; H 0 -0.757 0.587",
              basis = "cc-pvdz", verbose = 0L)
 e_r <- scf$RHF(mol)$kernel()
 e_r - reticulate::py$e_py
-#> [1] -7.105427e-14
+#> [1] -1.136868e-13
 ```
 
 Each public function and class of `pyscf.gto`, `pyscf.scf` and the other
@@ -149,7 +149,7 @@ expects an `int`:
 e1 <- scf$UHF(gto$M(atom = oh, spin = 1L, verbose = 0L))$kernel()
 e2 <- scf_UHF(gto_M(atom = oh, spin = 1, verbose = 0))$kernel()
 e1 - e2
-#> [1] 0
+#> [1] -2.842171e-14
 ```
 
 **Methods and attributes of PySCF objects are converted as well** (see
@@ -207,7 +207,7 @@ S <- mf$get_ovlp()
 dim(C)
 #> [1] 13 13
 max(abs(t(C) %*% S %*% C - diag(ncol(C))))   # orthonormal MOs
-#> [1] 5.708963e-15
+#> [1] 4.975858e-15
 ```
 
 The same check in Python, run on the same data:
@@ -456,7 +456,7 @@ e_ks <- dft_RKS(mol, xc = "b3lyp")$kernel()
 mf <- scf_RHF(mol)$run()
 e_cc <- cc_CCSD(mf)$kernel()[[1]]
 c(e_ks - reticulate::py$e_ks_py, e_cc - reticulate::py$e_cc_py)
-#> [1] 0.000000e+00 4.440892e-16
+#> [1]  4.263256e-14 -5.551115e-17
 ```
 
 Anything not wrapped is loaded with
@@ -492,7 +492,7 @@ mol = gto.M(atom='O 0 0 0; H 0 0.757 0.587; H 0 -0.757 0.587',
 mf = scf.RHF(mol)
 mf.conv_tol = 1e-10
 mf.kernel()
-#> np.float64(-76.02676567312)
+#> np.float64(-76.02676567311994)
 homo = mf.mo_energy[mf.mo_occ > 0][-1]
 pop, charges = mf.mulliken_pop(verbose=0)
 dip = mf.dip_moment(verbose=0)
@@ -529,8 +529,8 @@ py <- reticulate::py
 c(homo = homo - py$homo,
   charges = max(abs(charges - py$charges)),
   dipole = max(abs(dip - py$dip)))
-#>          homo       charges        dipole 
-#> -2.131628e-14  3.552714e-15  1.638689e-13
+#>         homo      charges       dipole 
+#> 1.154632e-14 1.065814e-14 9.903189e-14
 ```
 
 The results are ordinary R values. For example, the charges can be
@@ -546,7 +546,7 @@ charges
 homo
 #> [1] -0.4931326
 dip       # Debye
-#> [1] -9.022010e-16  1.608486e-14  2.058445e+00
+#> [1] -7.242526e-16 -9.030097e-15  2.058445e+00
 ```
 
 ## Citing

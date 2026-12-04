@@ -409,7 +409,7 @@ knitr::kable(transform(oh_table,
 | method |  energy_Eh |     S2 | multiplicity |
 |:-------|-----------:|-------:|-------------:|
 | UHF    | -75.363168 | 0.7538 |       2.0038 |
-| UB3LYP | -75.707956 | 0.7513 |       2.0013 |
+| UB3LYP | -75.707955 | 0.7513 |       2.0013 |
 
 Table 9.1: OH radical (6-31G): unrestricted HF and B3LYP.
 
